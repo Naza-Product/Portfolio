@@ -729,7 +729,7 @@ function renderSearch() {
     res.map(k => '<button class="list-row" onclick="openTitle(\''+k+'\')"><span class="thumb th-crimson"></span><span class="meta"><b>'+T[k].n+'</b><small>'+T[k].meta+'</small></span>'+ico('caret-right', 20)+'</button>').join('');
 }
 function setQuery(v) { $('q').value = v; sF = 'all'; document.querySelectorAll('#searchChips .chip').forEach((c, i) => c.classList.toggle('on', i === 0)); renderSearch(); }
-const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&','<':'<','>':'>','"':'"'}[c]));
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'\x26amp;','<':'\x26lt;','>':'\x26gt;','"':'\x26quot;'}[c]));
 
 /* ---------- title detail ---------- */
 let cur = 'lastheist';
