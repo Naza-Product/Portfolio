@@ -143,6 +143,77 @@ body {
 .back .icon { width:22px; height:22px; }
 .header-icon-btn { background:none; border:none; color:var(--text); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; line-height:0; }
 .sheet-icon .icon { width:28px; height:28px; }
+
+.bal-btn {
+  display:flex; align-items:center; justify-content:center; gap:6px;
+}
+.bal-btn .icon { width:16px; height:16px; }
+.identity-card {
+  margin: 8px 20px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.identity-avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #3A2E08; color: var(--mustard);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 16px; flex-shrink: 0;
+}
+.identity-name { font-weight: 700; font-size: 16px; }
+.identity-meta { font-size: 12px; color: var(--success); margin-top: 2px; }
+.virtual-card {
+  margin: 0 20px 20px;
+  height: 200px;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: linear-gradient(135deg, #3A2E08 0%, #1A1A1C 55%, #0F0F10 100%);
+  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.virtual-card.frozen { filter: grayscale(0.3); opacity: 0.7; }
+.virtual-card-top, .virtual-card-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.virtual-card-brand { font-weight: 700; color: var(--mustard); font-size: 16px; }
+.virtual-card-type { font-size: 12px; color: var(--muted); }
+.virtual-card-chip { width: 44px; height: 32px; border-radius: 6px; background: #C49A0A; }
+.virtual-card-num { font-weight: 700; font-size: 20px; letter-spacing: 1px; }
+.virtual-card-name, .virtual-card-exp { font-size: 12px; color: var(--muted); letter-spacing: 0.4px; }
+.virtual-card-badge {
+  position: absolute; top: 16px; right: 16px;
+  background: rgba(0,0,0,0.55); color: var(--text);
+  border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600;
+  display: none; align-items: center; gap: 6px;
+}
+.virtual-card.frozen .virtual-card-badge { display: flex; }
+.toggle-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px 0;
+}
+.toggle-row .toggle-text { flex: 1; min-width: 0; }
+.toggle-title { font-weight: 600; font-size: 14px; }
+.toggle-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.toggle {
+  width: 48px; height: 28px; border-radius: 999px; border: none; padding: 2px;
+  background: #3A3A3A; cursor: pointer; flex-shrink: 0; position: relative;
+}
+.toggle::after {
+  content: ""; display: block; width: 24px; height: 24px; border-radius: 50%;
+  background: #fff; transition: transform .2s ease;
+}
+.toggle.on { background: var(--mustard); }
+.toggle.on::after { transform: translateX(20px); }
+.spend-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); cursor: pointer; }
+.spend-row .tx-icon { border-radius: 50%; width: 44px; height: 44px; }
+.spend-row .spend-meta { flex: 1; min-width: 0; }
+.spend-row .icon-trail { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -178,6 +249,11 @@ body {
 <symbol id="i-download-simple-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40A8,8,0,0,0,168,96H136V32a8,8,0,0,0-16,0V96H88a8,8,0,0,0-5.66,13.66Z"/></symbol>
 <symbol id="i-play-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol>
 <symbol id="i-film-strip" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,88h80v80H40Zm96-16V56h32V72Zm-16,0H88V56h32Zm0,112v16H88V184Zm16,0h32v16H136Zm0-16V88h80v80Zm80-96H184V56h32ZM72,56V72H40V56ZM40,184H72v16H40Zm176,16H184V184h32v16Z"/></symbol>
+<symbol id="i-credit-card-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM136,176H120a8,8,0,0,1,0-16h16a8,8,0,0,1,0,16Zm64,0H168a8,8,0,0,1,0-16h32a8,8,0,0,1,0,16ZM32,88V64H224V88Z"/></symbol>
+<symbol id="i-snowflake" viewBox="0 0 256 256" fill="currentColor"><path d="M223.77,150.09a8,8,0,0,1-5.86,9.68l-24.64,6,6.46,24.11a8,8,0,0,1-5.66,9.8A8.25,8.25,0,0,1,192,200a8,8,0,0,1-7.72-5.93l-7.72-28.8L136,141.86v46.83l21.66,21.65a8,8,0,0,1-11.32,11.32L128,203.31l-18.34,18.35a8,8,0,0,1-11.32-11.32L120,188.69V141.86L79.45,165.27l-7.72,28.8A8,8,0,0,1,64,200a8.25,8.25,0,0,1-2.08-.27,8,8,0,0,1-5.66-9.8l6.46-24.11-24.64-6a8,8,0,0,1,3.82-15.54l29.45,7.23L112,128,71.36,104.54l-29.45,7.23A7.85,7.85,0,0,1,40,112a8,8,0,0,1-1.91-15.77l24.64-6L56.27,66.07a8,8,0,0,1,15.46-4.14l7.72,28.8L120,114.14V67.31L98.34,45.66a8,8,0,0,1,11.32-11.32L128,52.69l18.34-18.35a8,8,0,0,1,11.32,11.32L136,67.31v46.83l40.55-23.41,7.72-28.8a8,8,0,0,1,15.46,4.14l-6.46,24.11,24.64,6A8,8,0,0,1,216,112a7.85,7.85,0,0,1-1.91-.23l-29.45-7.23L144,128l40.64,23.46,29.45-7.23A8,8,0,0,1,223.77,150.09Z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 256 256" fill="currentColor"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></symbol>
+<symbol id="i-lock-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 256 256" fill="currentColor"><path d="M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z"/></symbol>
 <symbol id="status-signal" viewBox="0 0 18 12"><path d="M1,8H2A1,1 0 0 1 3,9V11A1,1 0 0 1 2,12H1A1,1 0 0 1 0,11V9A1,1 0 0 1 1,8Z" fill="currentColor" fill-opacity="1"/><path d="M6,5.5H7A1,1 0 0 1 8,6.5V11.0A1,1 0 0 1 7,12.0H6A1,1 0 0 1 5,11.0V6.5A1,1 0 0 1 6,5.5Z" fill="currentColor" fill-opacity="1"/><path d="M11,3H12A1,1 0 0 1 13,4V11A1,1 0 0 1 12,12H11A1,1 0 0 1 10,11V4A1,1 0 0 1 11,3Z" fill="currentColor" fill-opacity="1"/><path d="M16,0H17A1,1 0 0 1 18,1V11A1,1 0 0 1 17,12H16A1,1 0 0 1 15,11V1A1,1 0 0 1 16,0Z" fill="currentColor" fill-opacity="1"/></symbol>
 <symbol id="status-wifi" viewBox="0 0 17 12"><path d="M8.5,12.2L10.9,9.8A3.4,3.4 0 0 0 6.1,9.8Z" fill="currentColor" fill-opacity="1"/><path d="M13.94,6.76A7.7,7.7 0 0 0 3.06,6.76L4.68,8.38A5.4,5.4 0 0 1 12.32,8.38Z" fill="currentColor" fill-opacity="1"/><path d="M16.99,3.71A12,12 0 0 0 0.01,3.71L1.64,5.34A9.7,9.7 0 0 1 15.36,5.34Z" fill="currentColor" fill-opacity="1"/></symbol>
 <symbol id="status-battery" viewBox="0 0 27 13"><path d="M4,0H20A4,4 0 0 1 24,4V9A4,4 0 0 1 20,13H4A4,4 0 0 1 0,9V4A4,4 0 0 1 4,0ZM4,1H20A3,3 0 0 1 23,4V9A3,3 0 0 1 20,12H4A3,3 0 0 1 1,9V4A3,3 0 0 1 4,1Z" fill="currentColor" fill-opacity="0.35" fill-rule="evenodd"/><path d="M4.5,2.5H19.5A2,2 0 0 1 21.5,4.5V8.5A2,2 0 0 1 19.5,10.5H4.5A2,2 0 0 1 2.5,8.5V4.5A2,2 0 0 1 4.5,2.5Z" fill="currentColor" fill-opacity="1"/><path d="M25,4.5h0.3a1.2,1.2 0 0 1 1.2,1.2v1.6a1.2,1.2 0 0 1 -1.2,1.2h-0.3Z" fill="currentColor" fill-opacity="0.4"/></symbol>
@@ -219,7 +295,7 @@ body {
       <div class="balance-label">Wallet Balance</div>
       <div class="balance-amount">₦124,580</div>
       <div class="balance-actions">
-        <button class="bal-btn" onclick="go('addmoney')">+ Add Money</button>
+        <button class="bal-btn" onclick="go('addmoney')"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-plus"></use></svg> Add money</button>
         <button class="bal-btn" onclick="go('transfer')">Transfer</button>
       </div>
     </div>
@@ -253,8 +329,8 @@ body {
     </div>
     <div class="bottom-nav">
       <div class="nav-item active" onclick="go('home')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house-fill"></use></svg></div>Home</div>
-      <div class="nav-item" onclick="go('transfer')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right"></use></svg></div>Transfer</div>
-      <div class="nav-item" onclick="go('bills')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-lightning"></use></svg></div>Bills</div>
+      <div class="nav-item" onclick="go('transfer')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right"></use></svg></div>Payments</div>
+      <div class="nav-item" onclick="go('cards')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-credit-card"></use></svg></div>Cards</div>
       <div class="nav-item" onclick="go('profile')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg></div>Profile</div>
     </div>
   </div>
@@ -278,8 +354,8 @@ body {
     </div>
     <div class="bottom-nav">
       <div class="nav-item" onclick="go('home')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house"></use></svg></div>Home</div>
-      <div class="nav-item active" onclick="go('transfer')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right-fill"></use></svg></div>Transfer</div>
-      <div class="nav-item" onclick="go('bills')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-lightning"></use></svg></div>Bills</div>
+      <div class="nav-item active" onclick="go('transfer')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right-fill"></use></svg></div>Payments</div>
+      <div class="nav-item" onclick="go('cards')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-credit-card"></use></svg></div>Cards</div>
       <div class="nav-item" onclick="go('profile')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg></div>Profile</div>
     </div>
   </div>
@@ -299,8 +375,8 @@ body {
     </div>
     <div class="bottom-nav">
       <div class="nav-item" onclick="go('home')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house"></use></svg></div>Home</div>
-      <div class="nav-item" onclick="go('transfer')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right"></use></svg></div>Transfer</div>
-      <div class="nav-item active" onclick="go('bills')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-lightning-fill"></use></svg></div>Bills</div>
+      <div class="nav-item active" onclick="go('transfer')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right-fill"></use></svg></div>Payments</div>
+      <div class="nav-item" onclick="go('cards')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-credit-card"></use></svg></div>Cards</div>
       <div class="nav-item" onclick="go('profile')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg></div>Profile</div>
     </div>
   </div>
@@ -330,13 +406,73 @@ body {
     </div>
   </div>
 
+
+  <!-- Cards -->
+  <div class="screen" id="cards">
+    <div class="header"><div class="logo">Cards</div><div></div></div>
+    <div class="virtual-card" id="virtualCard">
+      <div class="virtual-card-badge" id="frozenBadge"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-snowflake"></use></svg> Frozen</div>
+      <div class="virtual-card-top">
+        <div class="virtual-card-brand">MustardPay</div>
+        <div class="virtual-card-type">Virtual · Debit</div>
+      </div>
+      <div class="virtual-card-chip" aria-hidden="true"></div>
+      <div class="virtual-card-num" id="cardNumber">••••  ••••  ••••  4821</div>
+      <div class="virtual-card-bottom">
+        <div class="virtual-card-name">LOVEDAY AKUNNA</div>
+        <div class="virtual-card-exp">09/29</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="grid">
+        <div class="action-item" onclick="toggleFreeze()"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-snowflake"></use></svg></div><div class="action-label">Freeze</div></div>
+        <div class="action-item" onclick="toggleCardDetails()"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-eye"></use></svg></div><div class="action-label">Show details</div></div>
+        <div class="action-item" onclick="openSoon('changepin')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-lock-simple"></use></svg></div><div class="action-label">Change PIN</div></div>
+        <div class="action-item" onclick="openSoon('limits')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-gauge"></use></svg></div><div class="action-label">Limits</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Card settings</div>
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <div class="toggle-title">Online payments</div>
+          <div class="toggle-sub">Use this card on websites and apps</div>
+        </div>
+        <button type="button" class="toggle on" id="toggleOnline" aria-label="Online payments" aria-pressed="true" onclick="toggleSwitch(this)"></button>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <div class="toggle-title">International payments</div>
+          <div class="toggle-sub">Off by default to reduce fraud</div>
+        </div>
+        <button type="button" class="toggle" id="toggleIntl" aria-label="International payments" aria-pressed="false" onclick="toggleSwitch(this)"></button>
+      </div>
+      <div class="spend-row" onclick="openSoon('limits')">
+        <div class="tx-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-credit-card"></use></svg></div>
+        <div class="spend-meta">
+          <div class="tx-name">Monthly spend</div>
+          <div class="tx-date">₦38,200 of ₦150,000 limit</div>
+        </div>
+        <svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item" onclick="go('home')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house"></use></svg></div>Home</div>
+      <div class="nav-item" onclick="go('transfer')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right"></use></svg></div>Payments</div>
+      <div class="nav-item active" onclick="go('cards')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-credit-card-fill"></use></svg></div>Cards</div>
+      <div class="nav-item" onclick="go('profile')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg></div>Profile</div>
+    </div>
+  </div>
+
   <!-- Profile -->
   <div class="screen" id="profile">
     <div class="header"><div class="logo">Profile</div><div></div></div>
-    <div style="text-align:center; padding:24px 0;">
-      <div style="width:80px;height:80px;border-radius:50%;background:var(--mustard);color:#111;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;">C</div>
-      <div style="font-weight:700;font-size:18px;">Chinazaekpere</div>
-      <div style="color:var(--muted);font-size:13px;">+234 801 234 5678</div>
+    <div class="identity-card">
+      <div class="identity-avatar" aria-hidden="true">LA</div>
+      <div>
+        <div class="identity-name">Loveday Akunna</div>
+        <div class="identity-meta">Tier 2 · Verified</div>
+      </div>
     </div>
     <div style="padding:0 20px;">
       <div class="tx-item"><div>Account Number</div><div>0123456789</div></div>
@@ -345,8 +481,8 @@ body {
     </div>
     <div class="bottom-nav">
       <div class="nav-item" onclick="go('home')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house"></use></svg></div>Home</div>
-      <div class="nav-item" onclick="go('transfer')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right"></use></svg></div>Transfer</div>
-      <div class="nav-item" onclick="go('bills')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-lightning"></use></svg></div>Bills</div>
+      <div class="nav-item" onclick="go('transfer')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right"></use></svg></div>Payments</div>
+      <div class="nav-item" onclick="go('cards')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-credit-card"></use></svg></div>Cards</div>
       <div class="nav-item active" onclick="go('profile')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle-fill"></use></svg></div>Profile</div>
     </div>
   </div>
@@ -366,7 +502,8 @@ body {
 const SOON = {
   addmoney: ['plus', 'Add money', 'Funding the wallet from a bank card or transfer'],
   scan: ['scan', 'Scan to pay', 'Paying by scanning a QR code'],
-  cards: ['credit-card', 'Cards', 'Virtual and physical cards'],
+  changepin: ['lock-simple', 'Change PIN', 'Changing the card PIN'],
+  limits: ['gauge', 'Limits', 'Viewing and editing card spending limits'],
   savings: ['piggy-bank', 'Savings', 'Goal-based savings'],
   loans: ['bank', 'Loans', 'Small instant loans'],
   more: ['dots-three', 'More', 'Extra services'],
@@ -388,6 +525,20 @@ function closeSoon() {
   document.getElementById('soonSheet').classList.remove('open');
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSoon(); });
+
+const CARD_MASKED = '••••  ••••  ••••  4821';
+const CARD_FULL = '5412  8890  3341  4821';
+function toggleCardDetails() {
+  const el = document.getElementById('cardNumber');
+  el.textContent = el.textContent === CARD_MASKED ? CARD_FULL : CARD_MASKED;
+}
+function toggleFreeze() {
+  document.getElementById('virtualCard').classList.toggle('frozen');
+}
+function toggleSwitch(btn) {
+  const on = btn.classList.toggle('on');
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
 function go(screen) {
   closeSoon();
   const el = document.getElementById(screen);
