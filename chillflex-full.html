@@ -5,347 +5,849 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>ChillFlex — Full Interactive Prototype</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0A0A0A;
-  --surface: #141414;
-  --card: #1C1C1C;
-  --accent: #E50914;
-  --accent-hover: #F40612;
-  --text: #FFFFFF;
-  --muted: #B3B3B3;
-  --border: rgba(255,255,255,0.08);
+  --bg: #0F0B0C; --surface: #1C1617; --elevated: #2B2425; --brand: #190207;
+  --accent: #D0053B; --accent-p: #9D0B28; --accent-s: #5A082D; --accent-t: #FF004D;
+  --text: #FFFFFF; --muted: #B8B3B4; --faint: #8A8485; --gold: #F6B903;
+  --border: #2B2425; --ok: #22C55E; --err: #FF6B6B;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  background: #111;
-  font-family: 'Inter', sans-serif;
-  color: var(--text);
-  display: flex;
-  justify-content: center;
-  padding: 20px 0;
-  min-height: 100vh;
-}
-.phone {
-  width: 390px;
-  min-height: 844px;
-  background: var(--bg);
-  border-radius: 40px;
-  border: 1px solid #222;
-  overflow: hidden;
-  position: relative;
-  box-shadow: 0 30px 60px rgba(0,0,0,0.6);
-}
-.status-bar {
-  height: 48px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 24px 0;
-  font-weight: 600;
-  font-size: 14px;
-}
-.screen { display: none; height: 100%; }
-.screen.active { display: block; }
-.header {
-  padding: 12px 20px 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.logo { font-weight: 800; font-size: 22px; letter-spacing: -0.5px; color: var(--accent); }
-.back { background: none; border: none; color: white; font-size: 20px; cursor: pointer; }
-.btn-primary {
-  width: 100%;
-  height: 52px;
-  background: var(--accent);
-  border: none;
-  border-radius: 12px;
-  color: white;
-  font-weight: 700;
-  font-size: 16px;
-  cursor: pointer;
-  margin-top: 16px;
-}
-.btn-primary:hover { background: var(--accent-hover); }
-.input {
-  width: 100%;
-  padding: 14px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  color: white;
-  font-size: 15px;
-  margin-bottom: 12px;
-}
-.hero {
-  margin: 0 20px 24px;
-  height: 200px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #E50914 0%, #831010 100%);
-  display: flex;
-  align-items: flex-end;
-  padding: 16px;
-}
-.section { padding: 0 20px 20px; }
-.section-title { font-weight: 700; font-size: 16px; margin-bottom: 12px; }
-.row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
-.row::-webkit-scrollbar { display: none; }
-.poster {
-  width: 110px; height: 160px; border-radius: 12px; background: var(--card);
-  flex-shrink: 0; position: relative; overflow: hidden; cursor: pointer;
-}
-.poster-img { width: 100%; height: 100%; background: linear-gradient(45deg, #2a2a2a, #1a1a1a); }
-.poster-label {
-  position: absolute; bottom: 0; left: 0; right: 0; padding: 8px;
-  background: linear-gradient(transparent, rgba(0,0,0,0.8)); font-size: 11px; font-weight: 600;
-}
-.bottom-nav {
-  position: absolute; bottom: 0; left: 0; right: 0; height: 72px;
-  background: rgba(10,10,10,0.95); backdrop-filter: blur(12px);
-  border-top: 1px solid var(--border);
-  display: flex; justify-content: space-around; align-items: center; padding-bottom: 8px;
-}
-.nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; color: var(--muted); cursor: pointer; }
-.nav-item.active { color: var(--text); }
-.nav-icon { font-size: 20px; }
-.onboarding-content { padding: 40px 24px; text-align: center; }
-.onboarding-logo { font-size: 48px; margin: 40px 0 20px; }
-.onboarding-title { font-size: 28px; font-weight: 800; margin-bottom: 12px; }
-.onboarding-sub { color: var(--muted); margin-bottom: 40px; line-height: 1.5; }
-.video-player {
-  height: 220px; background: #000; margin: 0 0 16px;
-  display: flex; align-items: center; justify-content: center; font-size: 48px;
-}
-.profile-header { text-align: center; padding: 24px 0; }
-.avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--card); margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; }
-.menu-item { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-.dl-item { display:flex; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid var(--border); cursor:pointer; }
-.dl-thumb { width:84px; height:52px; border-radius:8px; background:linear-gradient(45deg,#2a2a2a,#1a1a1a); flex-shrink:0; display:flex; align-items:center; justify-content:center; color:var(--muted); }
-.dl-meta { flex:1; min-width:0; }
-.dl-title { font-weight:600; font-size:14px; margin-bottom:2px; }
-.dl-sub { font-size:12px; color:var(--muted); }
-.dl-bar { height:4px; border-radius:4px; background:#2a2a2a; margin-top:8px; overflow:hidden; }
-.dl-bar > span { display:block; height:100%; background:var(--accent); }
-.dl-storage { margin:0 0 16px; padding:14px 16px; background:var(--surface); border:1px solid var(--border); border-radius:12px; font-size:13px; color:var(--muted); }
+html { -webkit-text-size-adjust: 100%; }
+body { background: #070506; font-family: Manrope, Inter, system-ui, sans-serif; color: var(--text); display: flex; flex-direction: column; align-items: center; padding: 20px 0 32px; min-height: 100vh; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+h1, h2, h3 { font-weight: inherit; }
+.phone { width: 390px; height: 844px; background: var(--bg); border-radius: 40px; border: 1px solid #2B2425; overflow: hidden; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,.6); display: flex; flex-direction: column; flex-shrink: 0; }
+.status-bar { height: 48px; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 24px 0; font-weight: 600; font-size: 14px; z-index: 2; }
+.status-icons { display: flex; align-items: center; gap: 6px; color: var(--text); }
+.status-icons svg { display: block; fill: currentColor; }
+.icon { display: block; fill: currentColor; flex-shrink: 0; }
+.screen { display: none; flex: 1; min-height: 0; flex-direction: column; overflow: hidden; }
+.screen.active { display: flex; }
+.body { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 20px 24px; scrollbar-width: none; }
+.body::-webkit-scrollbar { display: none; }
+.body.tab-pad { padding-bottom: 104px; }
 
-.icon { display:block; fill:currentColor; flex-shrink:0; }
-.status-icons { display:flex; align-items:center; gap:6px; color:var(--text); }
-.status-icons svg { display:block; fill:currentColor; }
-.nav-icon { display:flex; align-items:center; justify-content:center; width:24px; height:24px; font-size:unset; line-height:0; }
-.action-icon { color:var(--text); }
-.action-icon .icon { width:24px; height:24px; }
-.tx-icon { color:var(--text); }
-.tx-icon .icon { width:20px; height:20px; }
-.back { display:inline-flex; align-items:center; justify-content:center; line-height:0; }
-.back .icon { width:22px; height:22px; }
-.header-icon-btn { background:none; border:none; color:var(--text); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; line-height:0; }
-.sheet-icon .icon { width:28px; height:28px; }
+/* type scale (Figma text styles) */
+.t-display { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -.01em; }
+.t-h1 { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.005em; }
+.t-h2 { font-size: 22px; line-height: 28px; font-weight: 600; }
+.t-h3 { font-size: 17px; line-height: 22px; font-weight: 600; }
+.t-bodys { font-size: 15px; line-height: 20px; }
+.t-cap { font-size: 13px; line-height: 16px; font-weight: 500; }
 
-.search-btn { background:none; border:none; color:var(--text); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; line-height:0; }
-.search-btn .icon { width:24px; height:24px; }
-.onboarding-logo { color:var(--accent); display:flex; justify-content:center; margin:40px 0 20px; font-size:unset; }
-.onboarding-logo .icon { width:64px; height:64px; }
-.video-player { color:#fff; }
-.video-player .icon { width:48px; height:48px; }
-.avatar .icon { width:40px; height:40px; color:var(--muted); }
-.menu-item .icon { width:16px; height:16px; color:var(--muted); flex-shrink:0; }
-.dl-thumb .icon { width:20px; height:20px; }
-.dl-chevron { color:var(--muted); display:flex; align-items:center; }
+/* top bar */
+.topbar { display: flex; align-items: center; gap: 12px; padding: 4px 20px 12px; min-height: 56px; flex-shrink: 0; }
+.topbar.nob { padding-left: 20px; }
+.top-title { font-size: 20px; line-height: 26px; font-weight: 600; flex: 1; }
+.back { width: 40px; height: 40px; border-radius: 50%; background: var(--surface); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.icon-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--surface); display: inline-flex; align-items: center; justify-content: center; }
+.wordmark { font-weight: 800; font-size: 22px; letter-spacing: .02em; color: var(--accent-t); flex: 1; }
+
+/* buttons */
+.btn { width: 100%; height: 52px; border-radius: 12px; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-p); }
+.btn-secondary { background: var(--elevated); color: #fff; }
+.btn-ghost { border: 1.5px solid var(--border); color: #fff; }
+.btn-sm { height: 44px; width: auto; padding: 0 20px; }
+.btn-white { background: #fff; color: var(--bg); }
+.btn-glass { background: rgba(255,255,255,.16); color: #fff; }
+.link { color: var(--accent-t); font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
+.link-sm { font-size: 13px; }
+
+/* inputs */
+.field { display: block; margin-bottom: 12px; }
+.field-l { display: block; font-size: 13px; line-height: 16px; font-weight: 500; color: var(--muted); margin-bottom: 6px; }
+.input { width: 100%; height: 52px; padding: 0 16px; background: var(--elevated); border: 2px solid transparent; border-radius: 12px; color: #fff; font: inherit; font-size: 15px; outline: none; }
+.input::placeholder { color: var(--faint); }
+.input:focus { border-color: var(--accent-t); background: #1F0A10; }
+.input[disabled] { color: var(--faint); opacity: 1; -webkit-text-fill-color: var(--faint); }
+
+/* chips */
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { height: 36px; padding: 0 16px; border-radius: 999px; background: var(--elevated); color: #fff; font-weight: 600; font-size: 15px; white-space: nowrap; flex-shrink: 0; }
+.chip.on { background: #fff; color: var(--bg); }
+
+/* toggle */
+.toggle { width: 52px; height: 32px; border-radius: 999px; background: var(--elevated); padding: 3px; display: flex; align-items: center; flex-shrink: 0; transition: background .15s; }
+.toggle::after { content: ""; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.toggle[aria-checked="true"] { background: var(--accent); }
+.toggle[aria-checked="true"]::after { transform: translateX(20px); }
+
+/* poster art */
+.art0 { --a:#3A1C08; --b:#8A3B12; --c:#E08A2E; }
+.art1 { --a:#071A2E; --b:#0E4A6E; --c:#2FA4C9; }
+.art2 { --a:#04201F; --b:#0B5E57; --c:#44C2A8; }
+.art3 { --a:#190207; --b:#5A082D; --c:#D0053B; }
+.art4 { --a:#0F0B0C; --b:#2B2425; --c:#8A8485; }
+.art5 { --a:#1D0B33; --b:#4B1F7A; --c:#B07CFF; }
+.art6 { --a:#2A0A04; --b:#7A1E0C; --c:#F06A3B; }
+.art7 { --a:#1A1505; --b:#5C4A0E; --c:#F6B903; }
+.poster { position: relative; display: block; overflow: hidden; border-radius: 12px; background: linear-gradient(180deg, var(--a) 0%, var(--b) 60%, var(--c) 100%); aspect-ratio: 2 / 3; }
+.poster::before { content: ""; position: absolute; width: 117%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.12); left: 33%; top: 11%; }
+.poster::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.7)); }
+.art0::before, .art6::before { top: -11%; }
+.art1::before, .art3::before, .art5::before, .art7::before { left: -25%; }
+.art3::before { top: -11%; }
+.art2::before, .art4::before { left: 33%; top: 11%; }
+.p-title { position: absolute; left: 9px; right: 8px; bottom: 9px; z-index: 1; font-weight: 700; font-size: 11px; line-height: 13px; letter-spacing: .04em; text-align: left; }
+.poster-card { display: flex; flex-direction: column; gap: 6px; width: 104px; flex-shrink: 0; text-align: left; }
+.poster-card .poster { width: 104px; }
+.poster-cap { font-size: 12px; line-height: 16px; color: var(--muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.rail::-webkit-scrollbar { display: none; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; margin: 20px 0 8px; }
+.sec-head h2 { font-size: 17px; line-height: 22px; font-weight: 600; }
+.thumb { width: 88px; height: 58px; border-radius: 8px; flex-shrink: 0; position: relative; overflow: hidden; }
+.th-crimson { background: linear-gradient(180deg, #5A082D, #2B2425 60%, #0F0B0C); }
+.th-blue { background: linear-gradient(180deg, #071A2E, #0E4A6E 60%, #0B2640); }
+.th-teal { background: linear-gradient(180deg, #04201F, #0B5E57 60%, #07302D); }
+.th-purple { background: linear-gradient(180deg, #1D0B33, #4B1F7A 60%, #230F3F); }
+
+/* list rows */
+.list-row { width: 100%; display: flex; align-items: center; gap: 14px; padding: 12px 0; text-align: left; }
+.list-row .meta { flex: 1; min-width: 0; }
+.list-row .meta b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; }
+.list-row .meta small { display: block; font-size: 13px; line-height: 16px; color: var(--muted); margin-top: 2px; font-weight: 500; }
+.srow { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 0; text-align: left; }
+.srow-t { flex: 1; }
+.srow-t b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; }
+.srow-t small { display: block; font-size: 13px; line-height: 16px; color: var(--muted); margin-top: 3px; font-weight: 500; }
+.sub-h { font-size: 13px; font-weight: 600; color: var(--muted); margin: 16px 0 4px; }
+
+/* tab bar */
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: var(--surface); border-radius: 16px 16px 0 0; display: flex; justify-content: space-around; align-items: flex-start; padding: 12px 8px 0; z-index: 5; }
+.tab { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; font-weight: 500; flex: 1; }
+.tab.active { color: #fff; font-weight: 700; }
+
+/* splash + onboarding */
+#splash { background: linear-gradient(180deg, #5A082D 0%, #2A0612 45%, #0F0B0C 100%); cursor: pointer; }
+#splash .status-bar { position: absolute; left: 0; right: 0; top: 0; }
+.splash-in { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.splash-in p { font-size: 13px; color: var(--muted); }
+.ob-body { display: flex; flex-direction: column; padding-top: 4px; }
+.ob-art { height: 330px; border-radius: 16px; background: linear-gradient(180deg, var(--bg1), var(--bg) 100%); position: relative; overflow: hidden; flex-shrink: 0; }
+.fan { position: absolute; inset: 0; }
+.fan-card { position: absolute; width: 112px; top: 56px; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.fan-card.fan0 { left: 34px; transform: rotate(-10deg); top: 76px; }
+.fan-card.fan1 { right: 34px; transform: rotate(10deg); top: 88px; }
+.fan-card.fan2 { left: 50%; margin-left: -56px; z-index: 2; top: 40px; width: 118px; }
+.fan-card.fan2 { transform: none; }
+.fan0 { order: 0; } 
+.dots { display: flex; gap: 8px; align-items: center; margin: 20px 0 16px; }
+.dots span { width: 8px; height: 8px; border-radius: 4px; background: var(--elevated); }
+.dots span.on { width: 24px; background: var(--accent-t); }
+.ob-title { font-size: 25px; line-height: 32px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+.ob-text { font-size: 15px; line-height: 21px; color: var(--muted); margin-top: 12px; }
+.ob-btns { margin-top: auto; padding-top: 24px; }
+.state-btns { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+
+/* centered state screens */
+.center-body { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-bottom: 60px; }
+.center-body.tab-pad { padding-bottom: 104px; }
+.state-circle { width: 104px; height: 104px; border-radius: 50%; background: var(--surface); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+.state-circle .icon { width: 44px; height: 44px; }
+.state-title { font-size: 22px; line-height: 28px; font-weight: 600; margin-bottom: 8px; }
+.state-text { font-size: 15px; line-height: 21px; color: var(--muted); margin-bottom: 24px; max-width: 300px; }
+.center-body .state-btns { max-width: 300px; }
+.center-body .btn-sm { margin: 0 auto; }
+
+/* auth */
+.hl { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.005em; margin: 4px 0 6px; }
+.sub { font-size: 15px; line-height: 20px; color: var(--muted); margin-bottom: 16px; }
+.or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; margin: 16px 0; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.foot-note { text-align: center; font-size: 13px; color: var(--muted); }
+.legal { font-size: 12px; line-height: 16px; color: var(--muted); margin: 4px 0 16px; }
+.legal u { text-decoration: none; color: #fff; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.pad-t { margin-top: 12px; }
+
+/* home */
+.hero { border-radius: 16px; background: linear-gradient(180deg, #5A082D 0%, #2A0612 60%, #0F0B0C 100%); padding: 20px; height: 212px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.hero .kick { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--gold); }
+.hero .meta { font-size: 13px; color: var(--muted); }
+.hero-btns { display: flex; gap: 8px; margin-top: 4px; }
+.hero-btns .btn { gap: 6px; }
+.tab-chips { margin-top: 4px; }
+.skel { background: var(--elevated); border-radius: 12px; opacity: .55; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+.skel-row { display: flex; gap: 12px; margin-bottom: 20px; }
+.skel-row .skel { width: 104px; height: 156px; flex-shrink: 0; }
+
+/* search */
+.search-wrap { padding: 4px 20px 0; }
+.search-in { height: 52px; border: 2px solid var(--accent-t); background: #1F0A10; border-radius: 12px; padding: 0 16px; width: 100%; color: #fff; font: inherit; font-size: 16px; outline: none; }
+.count { font-size: 12px; color: var(--muted); margin: 12px 0 4px; }
+.empty-search { text-align: center; padding-top: 16px; }
+.empty-search .state-circle { margin: 8px auto 20px; }
+.try { text-align: left; font-size: 15px; font-weight: 600; margin: 16px 0 10px; }
+.try-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* detail / player */
+.backdrop { border-radius: 16px; height: 180px; position: relative; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, var(--a) 0%, var(--b) 55%, var(--a) 100%); overflow: hidden; margin-top: 4px; }
+.backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,11,12,.55), rgba(15,11,12,.35) 50%, rgba(15,11,12,.8)); }
+.backdrop .poster { width: 96px; z-index: 1; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+.backdrop.wide { height: 172px; }
+.d-title { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.005em; margin: 20px 0 8px; }
+.d-meta { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); margin-bottom: 16px; font-weight: 500; }
+.d-meta .star { display: inline-flex; align-items: center; gap: 4px; color: var(--gold); font-weight: 700; }
+.age { border: 1.5px solid var(--muted); border-radius: 6px; padding: 1px 6px; font-size: 12px; color: #fff; }
+.d-desc { font-size: 14px; line-height: 20px; color: #E6E2E3; margin: 16px 0 10px; }
+.d-cast { font-size: 12px; line-height: 16px; color: var(--muted); }
+.progress { height: 5px; border-radius: 3px; background: var(--elevated); margin-top: 16px; overflow: hidden; }
+.progress > span { display: block; height: 100%; background: var(--accent-t); border-radius: 3px; }
+.times { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 6px; }
+.ctrls { display: flex; align-items: center; justify-content: center; gap: 24px; margin: 16px 0; }
+.skip { width: 48px; height: 48px; border-radius: 50%; background: var(--elevated); display: flex; align-items: center; justify-content: center; gap: 1px; font-size: 12px; font-weight: 700; }
+.skip .icon { width: 16px; height: 16px; }
+.playbtn { width: 70px; height: 70px; border-radius: 50%; background: #fff; color: var(--bg); display: flex; align-items: center; justify-content: center; }
+.playbtn .icon { width: 28px; height: 28px; }
+.p-title-lg { font-size: 22px; line-height: 28px; font-weight: 700; margin-top: 4px; }
+.p-meta { font-size: 12px; color: var(--muted); margin: 6px 0 14px; }
+
+/* account / profile */
+.acct-card { display: flex; align-items: center; gap: 14px; background: var(--surface); border-radius: 16px; padding: 14px; width: 100%; text-align: left; margin: 4px 0 8px; }
+.avatar { width: 48px; height: 48px; border-radius: 10px; background: var(--accent-s); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 22px; flex-shrink: 0; }
+.avatar.xl { width: 88px; height: 88px; border-radius: 12px; font-size: 36px; }
+.acct-card b { display: block; font-size: 15px; font-weight: 600; }
+.acct-card small { font-size: 13px; color: var(--muted); font-weight: 500; }
+.p-head { text-align: center; padding-top: 4px; }
+.p-head .avatar { margin: 0 auto 10px; }
+.p-head h2 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.p-head p { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+.plan { width: 100%; text-align: left; background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 18px 16px; margin-bottom: 10px; display: block; }
+.plan.on { background: var(--accent-s); border: 2px solid var(--accent-t); padding: 17px 15px; }
+.plan .head { display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.plan small { font-size: 12px; color: var(--muted); }
+.plan.on small { color: #E8D2DA; }
+.set-row { display: flex; align-items: center; gap: 16px; padding: 12px 0; }
+.set-row .tx { flex: 1; }
+.set-row b { display: block; font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.set-row small { font-size: 12px; line-height: 16px; color: var(--muted); font-weight: 500; }
+.storage { margin: 4px 0 16px; }
+.bar { height: 8px; border-radius: 4px; background: var(--elevated); overflow: hidden; }
+.bar > span { display: block; height: 100%; width: 16%; background: var(--accent-t); border-radius: 4px; }
+.storage small { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.dl-body { padding-bottom: 104px; }
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; justify-items: center; margin: 56px auto 18px; width: 220px; }
+.pf { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; }
+.pf .avatar { width: 92px; height: 92px; border-radius: 14px; font-size: 32px; }
+.pf .avatar.add { background: var(--accent-s); }
+.small-note { font-size: 12px; line-height: 16px; color: var(--muted); text-align: center; margin: 16px 20px; }
+.notif-sec { font-size: 15px; font-weight: 600; margin: 12px 0 4px; }
+.sticky-foot { padding: 12px 20px 28px; flex-shrink: 0; }
+.sticky-foot .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+.edit-foot { display: flex; flex-direction: column; gap: 8px; }
+.avatar-edit { text-align: center; margin: 4px 0 8px; }
+.avatar-edit .avatar { margin: 0 auto 6px; }
+.avatar-edit button { font-size: 13px; font-weight: 600; }
+
+/* sheet + toast */
+.sheet-backdrop { display: none; position: absolute; inset: 0; background: rgba(0,0,0,.6); z-index: 50; }
+.sheet-backdrop.open { display: block; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 51; background: var(--surface); border-radius: 24px 24px 0 0; padding: 14px 24px 32px; text-align: center; transform: translateY(105%); transition: transform .28s ease; visibility: hidden; }
+.sheet.open { transform: translateY(0); visibility: visible; }
+.sheet-handle { width: 40px; height: 4px; border-radius: 4px; background: #444; margin: 0 auto 20px; }
+.sheet-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--elevated); margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; color: var(--accent-t); }
+.sheet-title { font-size: 20px; line-height: 26px; font-weight: 700; margin-bottom: 6px; }
+.sheet-text { color: var(--muted); font-size: 14px; line-height: 20px; margin-bottom: 16px; }
+.toast { position: absolute; left: 20px; right: 20px; bottom: 100px; z-index: 60; background: var(--elevated); color: #fff; text-align: center; padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.toast.show { opacity: 1; }
+.proto-states { margin-top: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: 390px; font-size: 12px; color: var(--faint); }
+.proto-states button { border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: 12px; color: var(--muted); }
+.proto-states button:hover { color: #fff; border-color: var(--faint); }
+@media (max-width: 430px) { body { padding: 0; } .phone { width: 100vw; height: 100dvh; border-radius: 0; border: 0; } }
 </style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
 <symbol id="i-house" viewBox="0 0 256 256" fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></symbol>
 <symbol id="i-house-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></symbol>
-<symbol id="i-arrow-up-right" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
-<symbol id="i-arrow-down-left" viewBox="0 0 256 256" fill="currentColor"><path d="M197.66,69.66,83.31,184H168a8,8,0,0,1,0,16H64a8,8,0,0,1-8-8V88a8,8,0,0,1,16,0v84.69L186.34,58.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
-<symbol id="i-arrows-left-right" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></symbol>
-<symbol id="i-arrows-left-right-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M42.34,85.66a8,8,0,0,1,0-11.32l32-32A8,8,0,0,1,88,48V72H208a8,8,0,0,1,0,16H88v24a8,8,0,0,1-13.66,5.66Zm171.32,84.68-32-32A8,8,0,0,0,168,144v24H48a8,8,0,0,0,0,16H168v24a8,8,0,0,0,13.66,5.66l32-32A8,8,0,0,0,213.66,170.34Z"/></symbol>
-<symbol id="i-lightning" viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></symbol>
-<symbol id="i-lightning-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z"/></symbol>
-<symbol id="i-device-mobile" viewBox="0 0 256 256" fill="currentColor"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/></symbol>
-<symbol id="i-scan" viewBox="0 0 256 256" fill="currentColor"><path d="M224,40V80a8,8,0,0,1-16,0V48H176a8,8,0,0,1,0-16h40A8,8,0,0,1,224,40ZM80,208H48V176a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H80a8,8,0,0,0,0-16Zm136-40a8,8,0,0,0-8,8v32H176a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V176A8,8,0,0,0,216,168ZM40,88a8,8,0,0,0,8-8V48H80a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V80A8,8,0,0,0,40,88ZM80,72h96a8,8,0,0,1,8,8v96a8,8,0,0,1-8,8H80a8,8,0,0,1-8-8V80A8,8,0,0,1,80,72Zm8,96h80V88H88Z"/></symbol>
-<symbol id="i-credit-card" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,16V88H32V64Zm0,128H32V104H224v88Zm-16-24a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h32A8,8,0,0,1,208,168Zm-64,0a8,8,0,0,1-8,8H120a8,8,0,0,1,0-16h16A8,8,0,0,1,144,168Z"/></symbol>
-<symbol id="i-piggy-bank" viewBox="0 0 256 256" fill="currentColor"><path d="M192,116a12,12,0,1,1-12-12A12,12,0,0,1,192,116ZM152,64H112a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm96,48v32a24,24,0,0,1-24,24h-2.36l-16.21,45.38A16,16,0,0,1,190.36,224H177.64a16,16,0,0,1-15.07-10.62L160.65,208h-57.3l-1.92,5.38A16,16,0,0,1,86.36,224H73.64a16,16,0,0,1-15.07-10.62L46,178.22a87.69,87.69,0,0,1-21.44-48.38A16,16,0,0,0,16,144a8,8,0,0,1-16,0,32,32,0,0,1,24.28-31A88.12,88.12,0,0,1,112,32H216a8,8,0,0,1,0,16H194.61a87.93,87.93,0,0,1,30.17,37c.43,1,.85,2,1.25,3A24,24,0,0,1,248,112Zm-16,0a8,8,0,0,0-8-8h-3.66a8,8,0,0,1-7.64-5.6A71.9,71.9,0,0,0,144,48H112A72,72,0,0,0,58.91,168.64a8,8,0,0,1,1.64,2.71L73.64,208H86.36l3.82-10.69A8,8,0,0,1,97.71,192h68.58a8,8,0,0,1,7.53,5.31L177.64,208h12.72l18.11-50.69A8,8,0,0,1,216,152h8a8,8,0,0,0,8-8Z"/></symbol>
-<symbol id="i-bank" viewBox="0 0 256 256" fill="currentColor"><path d="M24,104H48v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16H208V104h24a8,8,0,0,0,4.19-14.81l-104-64a8,8,0,0,0-8.38,0l-104,64A8,8,0,0,0,24,104Zm40,0H96v64H64Zm80,0v64H112V104Zm48,64H160V104h32ZM128,41.39,203.74,88H52.26ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208Z"/></symbol>
-<symbol id="i-dots-three" viewBox="0 0 256 256" fill="currentColor"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z"/></symbol>
-<symbol id="i-user-circle" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></symbol>
-<symbol id="i-user-circle-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M172,120a44,44,0,1,1-44-44A44.05,44.05,0,0,1,172,120Zm60,8A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.09,88.09,0,0,0-91.47-87.93C77.43,41.89,39.87,81.12,40,128.25a87.65,87.65,0,0,0,22.24,58.16A79.71,79.71,0,0,1,84,165.1a4,4,0,0,1,4.83.32,59.83,59.83,0,0,0,78.28,0,4,4,0,0,1,4.83-.32,79.71,79.71,0,0,1,21.79,21.31A87.62,87.62,0,0,0,216,128Z"/></symbol>
-<symbol id="i-caret-left" viewBox="0 0 256 256" fill="currentColor"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></symbol>
-<symbol id="i-caret-right" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></symbol>
-<symbol id="i-check" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
-<symbol id="i-plus" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
-<symbol id="i-globe-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm87.62,96H175.79C174,83.49,159.94,57.67,148.41,42.4A88.19,88.19,0,0,1,215.63,120ZM96.23,136h63.54c-2.31,41.61-22.23,67.11-31.77,77C118.45,203.1,98.54,177.6,96.23,136Zm0-16C98.54,78.39,118.46,52.89,128,43c9.55,9.93,29.46,35.43,31.77,77Zm11.36-77.6C96.06,57.67,82,83.49,80.21,120H40.37A88.19,88.19,0,0,1,107.59,42.4ZM40.37,136H80.21c1.82,36.51,15.85,62.33,27.38,77.6A88.19,88.19,0,0,1,40.37,136Zm108,77.6c11.53-15.27,25.56-41.09,27.38-77.6h39.84A88.19,88.19,0,0,1,148.41,213.6Z"/></symbol>
-<symbol id="i-television-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M216,64H147.31l34.35-34.34a8,8,0,1,0-11.32-11.32L128,60.69,85.66,18.34A8,8,0,0,0,74.34,29.66L108.69,64H40A16,16,0,0,0,24,80V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,136H40V80H216V200Z"/></symbol>
-<symbol id="i-graduation-cap" viewBox="0 0 256 256" fill="currentColor"><path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z"/></symbol>
-<symbol id="i-drop" viewBox="0 0 256 256" fill="currentColor"><path d="M174,47.75a254.19,254.19,0,0,0-41.45-38.3,8,8,0,0,0-9.18,0A254.19,254.19,0,0,0,82,47.75C54.51,79.32,40,112.6,40,144a88,88,0,0,0,176,0C216,112.6,201.49,79.32,174,47.75ZM128,216a72.08,72.08,0,0,1-72-72c0-57.23,55.47-105,72-118,16.53,13,72,60.75,72,118A72.08,72.08,0,0,1,128,216Zm55.89-62.66a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68Z"/></symbol>
-<symbol id="i-first-aid" viewBox="0 0 256 256" fill="currentColor"><path d="M216,88H168V40a16,16,0,0,0-16-16H104A16,16,0,0,0,88,40V88H40a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16H88v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V168h48a16,16,0,0,0,16-16V104A16,16,0,0,0,216,88Zm0,64H160a8,8,0,0,0-8,8v56H104V160a8,8,0,0,0-8-8H40V104H96a8,8,0,0,0,8-8V40h48V96a8,8,0,0,0,8,8h56Z"/></symbol>
 <symbol id="i-magnifying-glass" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
 <symbol id="i-magnifying-glass-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M168,112a56,56,0,1,1-56-56A56,56,0,0,1,168,112Zm61.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88,88,0,1,1,11.32-11.31l50.06,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z"/></symbol>
 <symbol id="i-download-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol>
 <symbol id="i-download-simple-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40A8,8,0,0,0,168,96H136V32a8,8,0,0,0-16,0V96H88a8,8,0,0,0-5.66,13.66Z"/></symbol>
+<symbol id="i-user-circle" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></symbol>
+<symbol id="i-user-circle-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M172,120a44,44,0,1,1-44-44A44.05,44.05,0,0,1,172,120Zm60,8A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.09,88.09,0,0,0-91.47-87.93C77.43,41.89,39.87,81.12,40,128.25a87.65,87.65,0,0,0,22.24,58.16A79.71,79.71,0,0,1,84,165.1a4,4,0,0,1,4.83.32,59.83,59.83,0,0,0,78.28,0,4,4,0,0,1,4.83-.32,79.71,79.71,0,0,1,21.79,21.31A87.62,87.62,0,0,0,216,128Z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 256 256" fill="currentColor"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></symbol>
+<symbol id="i-caret-left" viewBox="0 0 256 256" fill="currentColor"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></symbol>
+<symbol id="i-caret-right" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></symbol>
+<symbol id="i-play" viewBox="0 0 256 256" fill="currentColor"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></symbol>
 <symbol id="i-play-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 256 256" fill="currentColor"><path d="M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z"/></symbol>
+<symbol id="i-pause-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+<symbol id="i-check" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="i-star-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></symbol>
+<symbol id="i-wifi-slash" viewBox="0 0 256 256" fill="currentColor"><path d="M213.92,210.62a8,8,0,1,1-11.84,10.76l-52-57.15a60,60,0,0,0-57.41,7.24,8,8,0,1,1-9.42-12.93A75.43,75.43,0,0,1,128,144c1.28,0,2.55,0,3.82.1L104.9,114.49A108,108,0,0,0,61,135.31,8,8,0,0,1,49.73,134,8,8,0,0,1,51,122.77a124.27,124.27,0,0,1,41.71-21.66L69.37,75.4a155.43,155.43,0,0,0-40.29,24A8,8,0,0,1,18.92,87,171.87,171.87,0,0,1,58,62.86L42.08,45.38A8,8,0,1,1,53.92,34.62ZM128,192a12,12,0,1,0,12,12A12,12,0,0,0,128,192ZM237.08,87A172.3,172.3,0,0,0,106,49.4a8,8,0,1,0,2,15.87A158.33,158.33,0,0,1,128,64a156.25,156.25,0,0,1,98.92,35.37A8,8,0,0,0,237.08,87ZM195,135.31a8,8,0,0,0,11.24-1.3,8,8,0,0,0-1.3-11.24,124.25,124.25,0,0,0-51.73-24.2A8,8,0,1,0,150,114.24,108.12,108.12,0,0,1,195,135.31Z"/></symbol>
+<symbol id="i-lock-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol>
 <symbol id="i-film-strip" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,88h80v80H40Zm96-16V56h32V72Zm-16,0H88V56h32Zm0,112v16H88V184Zm16,0h32v16H136Zm0-16V88h80v80Zm80-96H184V56h32ZM72,56V72H40V56ZM40,184H72v16H40Zm176,16H184V184h32v16Z"/></symbol>
+<symbol id="i-x" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 256 256" fill="currentColor"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></symbol>
+<symbol id="i-arrow-counter-clockwise" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"/></symbol>
+<symbol id="i-arrow-clockwise" viewBox="0 0 256 256" fill="currentColor"><path d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"/></symbol>
+<symbol id="i-gear-six" viewBox="0 0 256 256" fill="currentColor"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z"/></symbol>
+<symbol id="i-shield-check" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol>
+<symbol id="i-lifebuoy" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm39.1,131.79a47.84,47.84,0,0,0,0-55.58l28.5-28.49a87.83,87.83,0,0,1,0,112.56ZM96,128a32,32,0,1,1,32,32A32,32,0,0,1,96,128Zm88.28-67.6L155.79,88.9a47.84,47.84,0,0,0-55.58,0L71.72,60.4a87.83,87.83,0,0,1,112.56,0ZM60.4,71.72l28.5,28.49a47.84,47.84,0,0,0,0,55.58L60.4,184.28a87.83,87.83,0,0,1,0-112.56ZM71.72,195.6l28.49-28.5a47.84,47.84,0,0,0,55.58,0l28.49,28.5a87.83,87.83,0,0,1-112.56,0Z"/></symbol>
+<symbol id="i-envelope-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
+<symbol id="i-users" viewBox="0 0 256 256" fill="currentColor"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></symbol>
+<symbol id="i-chat-circle-text" viewBox="0 0 256 256" fill="currentColor"><path d="M168,112a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,112Zm-8,24H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm72-8A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></symbol>
+<symbol id="i-device-mobile" viewBox="0 0 256 256" fill="currentColor"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/></symbol>
+<symbol id="i-user" viewBox="0 0 256 256" fill="currentColor"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></symbol>
+<symbol id="i-sign-out" viewBox="0 0 256 256" fill="currentColor"><path d="M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z"/></symbol>
+<symbol id="i-tray" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,16V152h-28.7A15.86,15.86,0,0,0,168,156.69L148.69,176H107.31L88,156.69A15.86,15.86,0,0,0,76.69,152H48V48Zm0,160H48V168H76.69L96,187.31A15.86,15.86,0,0,0,107.31,192h41.38A15.86,15.86,0,0,0,160,187.31L179.31,168H208v40Z"/></symbol>
 <symbol id="status-signal" viewBox="0 0 18 12"><path d="M1,8H2A1,1 0 0 1 3,9V11A1,1 0 0 1 2,12H1A1,1 0 0 1 0,11V9A1,1 0 0 1 1,8Z" fill="currentColor" fill-opacity="1"/><path d="M6,5.5H7A1,1 0 0 1 8,6.5V11.0A1,1 0 0 1 7,12.0H6A1,1 0 0 1 5,11.0V6.5A1,1 0 0 1 6,5.5Z" fill="currentColor" fill-opacity="1"/><path d="M11,3H12A1,1 0 0 1 13,4V11A1,1 0 0 1 12,12H11A1,1 0 0 1 10,11V4A1,1 0 0 1 11,3Z" fill="currentColor" fill-opacity="1"/><path d="M16,0H17A1,1 0 0 1 18,1V11A1,1 0 0 1 17,12H16A1,1 0 0 1 15,11V1A1,1 0 0 1 16,0Z" fill="currentColor" fill-opacity="1"/></symbol>
 <symbol id="status-wifi" viewBox="0 0 17 12"><path d="M8.5,12.2L10.9,9.8A3.4,3.4 0 0 0 6.1,9.8Z" fill="currentColor" fill-opacity="1"/><path d="M13.94,6.76A7.7,7.7 0 0 0 3.06,6.76L4.68,8.38A5.4,5.4 0 0 1 12.32,8.38Z" fill="currentColor" fill-opacity="1"/><path d="M16.99,3.71A12,12 0 0 0 0.01,3.71L1.64,5.34A9.7,9.7 0 0 1 15.36,5.34Z" fill="currentColor" fill-opacity="1"/></symbol>
 <symbol id="status-battery" viewBox="0 0 27 13"><path d="M4,0H20A4,4 0 0 1 24,4V9A4,4 0 0 1 20,13H4A4,4 0 0 1 0,9V4A4,4 0 0 1 4,0ZM4,1H20A3,3 0 0 1 23,4V9A3,3 0 0 1 20,12H4A3,3 0 0 1 1,9V4A3,3 0 0 1 4,1Z" fill="currentColor" fill-opacity="0.35" fill-rule="evenodd"/><path d="M4.5,2.5H19.5A2,2 0 0 1 21.5,4.5V8.5A2,2 0 0 1 19.5,10.5H4.5A2,2 0 0 1 2.5,8.5V4.5A2,2 0 0 1 4.5,2.5Z" fill="currentColor" fill-opacity="1"/><path d="M25,4.5h0.3a1.2,1.2 0 0 1 1.2,1.2v1.6a1.2,1.2 0 0 1 -1.2,1.2h-0.3Z" fill="currentColor" fill-opacity="0.4"/></symbol>
 </svg>
-<div class="phone">
-  <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div>
-
-  <!-- Onboarding -->
-  <div class="screen active" id="onboarding">
-    <div class="onboarding-content">
-      <div class="onboarding-logo" aria-hidden="true"><svg class="icon" width="64" height="64" aria-hidden="true"><use href="#i-film-strip"></use></svg></div>
-      <div class="onboarding-title">Welcome to ChillFlex</div>
-      <div class="onboarding-sub">Stream unlimited movies and series. Watch anywhere, anytime.</div>
-      <button class="btn-primary" onclick="go('signup')">Get Started</button>
-      <button class="btn-primary" style="background:transparent; border:1px solid var(--border);" onclick="go('home')">Skip for now</button>
+<div class="phone" id="phone">
+  <section class="screen active" id="splash" onclick="go('onboarding', {replace: true})">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div>
+    <div class="splash-in"><svg class="logo" viewBox="0 0 250 130" width="250" height="130" role="img" aria-label="ChillFlex">
+<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9D0B28"/><stop offset=".55" stop-color="#D0053B"/><stop offset="1" stop-color="#FF004D"/></linearGradient></defs>
+<path d="M14 46C46 4 130-2 222 20 160 20 92 28 54 54Z" fill="url(#lg)"/>
+<path d="M236 84C204 126 120 132 28 110 90 110 158 102 196 76Z" fill="url(#lg)"/>
+<path d="M30 40C64 14 130 8 196 20" fill="none" stroke="#190207" stroke-width="3.5" stroke-dasharray="5 6"/>
+<path d="M220 90C186 116 120 122 54 110" fill="none" stroke="#190207" stroke-width="3.5" stroke-dasharray="5 6"/>
+<text x="125" y="80" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="40" letter-spacing="-1" fill="url(#lg)" stroke="#190207" stroke-width="1.2" paint-order="stroke">CHILLFLEX</text>
+</svg><p>Stories from home and everywhere</p></div>
+  </section>
+<section class="screen" id="onboarding">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div>
+    <div class="body ob-body">
+      <div class="ob-art" style="--bg1:#5A082D;--bg2:"><div class="fan"><span class="fan-card fan0 poster art0"><span class="p-title">HARMATTAN</span></span><span class="fan-card fan1 poster art4"><span class="p-title">THE LAST HEIST</span></span><span class="fan-card fan2 poster art2"><span class="p-title">OCEAN CALL</span></span></div></div>
+      <div class="dots" aria-hidden="true"><span class="on"></span><span class=""></span><span class=""></span></div>
+      <h2 class="ob-title">Unlimited stories, one app</h2>
+      <p class="ob-text">Nollywood hits, African originals and global blockbusters in one place, picked for you.</p>
+      <div class="state-btns ob-btns"><button class="btn btn-primary" type="button" onclick="go('onboarding-2')" >Next</button><button class="btn btn-ghost" type="button" onclick="goHome()" >Skip</button></div>
     </div>
-  </div>
-
-  <!-- Sign up -->
-  <div class="screen" id="signup">
-    <div class="header"><button class="back" onclick="go('onboarding')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="logo">CHILLFLEX</div><div></div></div>
-    <div style="padding:20px;">
-      <div style="font-size:24px; font-weight:800; margin-bottom:8px;">Create Account</div>
-      <div style="color:var(--muted); margin-bottom:24px;">Join millions of viewers</div>
-      <input class="input" placeholder="Username">
-      <input class="input" placeholder="Email">
-      <input class="input" placeholder="Phone">
-      <input class="input" type="password" placeholder="Password">
-      <button class="btn-primary" onclick="go('home')">Create Account</button>
-      <div style="text-align:center; margin-top:16px; color:var(--muted); font-size:13px;">Already have an account? <span style="color:var(--accent); cursor:pointer;" onclick="go('home')">Sign in</span></div>
+  </section>
+<section class="screen" id="onboarding-2">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div>
+    <div class="body ob-body">
+      <div class="ob-art" style="--bg1:#0E4A6E;--bg2:"><div class="fan"><span class="fan-card fan0 poster art3"><span class="p-title">LAGOS NIGHTS</span></span><span class="fan-card fan1 poster art7"><span class="p-title">KINGMAKER</span></span><span class="fan-card fan2 poster art5"><span class="p-title">SALTWATER QUEEN</span></span></div></div>
+      <div class="dots" aria-hidden="true"><span class=""></span><span class="on"></span><span class=""></span></div>
+      <h2 class="ob-title">Download and watch offline</h2>
+      <p class="ob-text">Save films and episodes on Wi-Fi and keep watching on the commute without using data.</p>
+      <div class="state-btns ob-btns"><button class="btn btn-primary" type="button" onclick="go('onboarding-3')" >Next</button><button class="btn btn-ghost" type="button" onclick="goHome()" >Skip</button></div>
     </div>
-  </div>
-
-  <!-- Home -->
-  <div class="screen" id="home">
-    <div class="header"><div class="logo">CHILLFLEX</div><button class="search-btn" onclick="go('explore')" aria-label="Search"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-magnifying-glass"></use></svg></button></div>
-    <div class="hero"><div><div style="font-weight:700;font-size:18px;">Featured Tonight</div><div style="font-size:13px;opacity:0.85;">New releases & trending</div></div></div>
-    <div class="section">
-      <div class="section-title">Top Picks for You</div>
-      <div class="row">
-        <div class="poster" onclick="go('video')"><div class="poster-img"></div><div class="poster-label">Action</div></div>
-        <div class="poster" onclick="go('video')"><div class="poster-img"></div><div class="poster-label">Thriller</div></div>
-        <div class="poster" onclick="go('video')"><div class="poster-img"></div><div class="poster-label">Drama</div></div>
-        <div class="poster" onclick="go('video')"><div class="poster-img"></div><div class="poster-label">Comedy</div></div>
+  </section>
+<section class="screen" id="onboarding-3">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div>
+    <div class="body ob-body">
+      <div class="ob-art" style="--bg1:#4B1F7A;--bg2:"><div class="fan"><span class="fan-card fan0 poster art6"><span class="p-title">RED EARTH</span></span><span class="fan-card fan1 poster art2"><span class="p-title">OCEAN CALL</span></span><span class="fan-card fan2 poster art0"><span class="p-title">HARMATTAN</span></span></div></div>
+      <div class="dots" aria-hidden="true"><span class=""></span><span class=""></span><span class="on"></span></div>
+      <h2 class="ob-title">Made for everyone at home</h2>
+      <p class="ob-text">Separate profiles, kids mode and recommendations that learn what each person loves.</p>
+      <div class="state-btns ob-btns"><button class="btn btn-primary" type="button" onclick="go('signup')" >Get started</button><button class="btn btn-ghost" type="button" onclick="go('signin')" >I already have an account</button></div>
+    </div>
+  </section>
+<section class="screen" id="signin">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div><div class="topbar"><button class="back" type="button" onclick="back()" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><h1 class="top-title">Sign in</h1></div>
+    <div class="body">
+      <h2 class="hl">Welcome back</h2>
+      <p class="sub">Sign in to keep watching where you left off.</p>
+      <label class="field"><span class="field-l">Email</span><input class="input" type="email" id="siEmail" placeholder="loveday@example.com" autocomplete="off"></label>
+      <label class="field"><span class="field-l">Password</span><input class="input" type="password" id="siPass" value="chillflex26"></label>
+      <div style="text-align:right;margin:-4px 0 4px"><button class="link link-sm" onclick="openSoon('forgot')">Forgot password?</button></div>
+      <div class="stack pad-t"><button class="btn btn-primary" type="button" onclick="go('signedin')" >Sign in</button></div>
+      <div class="or">or</div>
+      <div class="stack"><button class="btn btn-secondary" type="button" onclick="openSoon('apple')" >Continue with Apple</button><button class="btn btn-ghost" type="button" onclick="openSoon('google')" >Continue with Google</button></div>
+      <p class="foot-note" style="margin-top:56px">New to ChillFlex? <button class="link link-sm" style="min-height:0" onclick="go('signup')">Create account</button></p>
+    </div>
+  </section>
+<section class="screen" id="signup">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div><div class="topbar"><button class="back" type="button" onclick="back()" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><h1 class="top-title">Sign up</h1></div>
+    <div class="body">
+      <h2 class="hl">Create your account</h2>
+      <p class="sub">One account for up to 5 profiles.</p>
+      <label class="field"><span class="field-l">Full name</span><input class="input" id="suName" placeholder="Loveday Akunna" autocomplete="off"></label>
+      <label class="field"><span class="field-l">Email</span><input class="input" type="email" id="suEmail" placeholder="loveday@example.com" autocomplete="off"></label>
+      <label class="field"><span class="field-l">Phone (optional)</span><input class="input" type="tel" id="suPhone" placeholder="+234 800 000 0000" autocomplete="off"></label>
+      <label class="field"><span class="field-l">Password</span><input class="input" type="password" id="suPass" placeholder="At least 8 characters"></label>
+      <p class="legal">By creating an account you agree to the <u>Terms of Service</u> and <u>Privacy Policy</u>.</p>
+      <div class="stack"><button class="btn btn-primary" type="button" onclick="createAccount()" >Create account</button><button class="btn btn-secondary" type="button" onclick="openSoon('apple')" >Sign up with Apple</button></div>
+    </div>
+  </section>
+<section class="screen" id="verify">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div>
+    <div class="body center-body">
+      <div class="state-circle"><svg class="icon" width="44" height="44" aria-hidden="true"><use href="#i-check"></use></svg></div>
+      <h2 class="state-title">Check your inbox</h2>
+      <p class="state-text">We sent a verification link to <span id="verifyEmail">loveday@example.com</span>. It expires in 30 minutes.</p>
+      <div class="state-btns"><button class="btn btn-primary" type="button" onclick="verifyEmail()" >Open email app</button><button class="btn btn-ghost" type="button" onclick="showToast('Verification link sent again')" >Resend link</button></div>
+    </div>
+    
+  </section>
+<section class="screen" id="signedin">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div>
+    <div class="body center-body">
+      <div class="state-circle"><svg class="icon" width="44" height="44" aria-hidden="true"><use href="#i-check"></use></svg></div>
+      <h2 class="state-title">You’re signed in</h2>
+      <p class="state-text">Welcome back, Loveday. Your downloads and watch history are synced.</p>
+      <div class="state-btns"><button class="btn btn-primary" type="button" onclick="goHome()" >Continue</button></div>
+    </div>
+    
+  </section>
+<section class="screen" id="created">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div>
+    <div class="body center-body">
+      <div class="state-circle"><svg class="icon" width="44" height="44" aria-hidden="true"><use href="#i-check"></use></svg></div>
+      <h2 class="state-title">Account created</h2>
+      <p class="state-text">Next, set up who’s watching so everyone gets their own picks.</p>
+      <div class="state-btns"><button class="btn btn-primary" type="button" onclick="go('profiles')" >Set up profiles</button><button class="btn btn-ghost" type="button" onclick="goHome()" >Skip for now</button></div>
+    </div>
+    
+  </section>
+<section class="screen" id="profiles">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div>
+    <div class="body center-body">
+      <h2 class="t-h2" style="font-size:24px;line-height:30px;font-weight:700">Who’s watching?</h2>
+      <div class="profile-grid">
+        <button class="pf" onclick="pickProfile('Loveday')"><span class="avatar">L</span>Loveday</button>
+        <button class="pf" onclick="pickProfile('Ada')"><span class="avatar">A</span>Ada</button>
+        <button class="pf" onclick="pickProfile('Kids')"><span class="avatar">K</span>Kids</button>
+        <button class="pf" onclick="openSoon('addprofile')"><span class="avatar add">+</span>Add profile</button>
       </div>
+      <p class="small-note">Kids profiles only show titles rated 7+ and can be PIN-locked.</p>
+      <div class="state-btns" style="padding:0 0 0"><button class="btn btn-ghost" type="button" onclick="go('parental')" >Manage profiles</button></div>
     </div>
-    <div class="section">
-      <div class="section-title">Trending Now</div>
-      <div class="row">
-        <div class="poster" onclick="go('video')"><div class="poster-img"></div><div class="poster-label">#1</div></div>
-        <div class="poster" onclick="go('video')"><div class="poster-img"></div><div class="poster-label">#2</div></div>
-        <div class="poster" onclick="go('video')"><div class="poster-img"></div><div class="poster-label">#3</div></div>
+  </section>
+<section class="screen" id="home">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div>
+    <div class="topbar nob" style="padding-bottom:4px"><div class="wordmark">CHILLFLEX</div><button class="icon-btn" onclick="go('notifications')" aria-label="Notifications"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-bell"></use></svg></button></div>
+    <div class="body tab-pad">
+      <div class="chips tab-chips" id="homeChips"><button class="chip on" onclick="homeFilter('all', this)">For you</button><button class="chip" onclick="homeFilter('Movie', this)">Movies</button><button class="chip" onclick="homeFilter('Series', this)">Series</button><button class="chip" onclick="homeFilter('nollywood', this)">Nollywood</button></div>
+      <div class="hero">
+        <div class="kick">FEATURED TONIGHT</div>
+        <div class="t-display" style="font-size:30px;line-height:36px">Lagos Nights</div>
+        <div class="meta">New series · Drama · 13+</div>
+        <div class="hero-btns">
+          <button class="btn btn-white btn-sm" onclick="openPlayer('lagosnights')"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-play-fill"></use></svg>Play</button>
+          <button class="btn btn-glass btn-sm" id="listBtn" onclick="toggleList()"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-plus"></use></svg>My List</button>
+        </div>
       </div>
+      <div id="homeRails"></div>
     </div>
-    <div class="bottom-nav">
-      <div class="nav-item active" onclick="go('home')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house-fill"></use></svg></div>Home</div>
-      <div class="nav-item" onclick="go('explore')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-magnifying-glass"></use></svg></div>Explore</div>
-      <div class="nav-item" onclick="go('downloads')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-download-simple"></use></svg></div>Downloads</div>
-      <div class="nav-item" onclick="go('profile')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg></div>Profile</div>
+    <nav class="tabbar" aria-label="Tabs"><button class="tab active" onclick="tab('home')" aria-current="page"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house-fill"></use></svg><span>Home</span></button><button class="tab" onclick="tab('explore')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-magnifying-glass"></use></svg><span>Search</span></button><button class="tab" onclick="tab('downloads')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-download-simple"></use></svg><span>Downloads</span></button><button class="tab" onclick="tab('account')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg><span>Profile</span></button></nav>
+  </section>
+<section class="screen" id="loading">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div>
+    <div class="body tab-pad" aria-busy="true">
+      <div class="skel" style="height:22px;width:120px;border-radius:6px;margin:12px 0 18px"></div>
+      <div class="skel" style="height:200px;margin-bottom:20px"></div>
+      <div class="skel" style="height:14px;width:140px;border-radius:6px;margin-bottom:12px"></div>
+      <div class="skel-row"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+      <div class="skel" style="height:14px;width:100px;border-radius:6px;margin-bottom:12px"></div>
+      <div class="skel-row"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
     </div>
-  </div>
+    <nav class="tabbar" aria-label="Tabs"><button class="tab active" onclick="tab('home')" aria-current="page"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house-fill"></use></svg><span>Home</span></button><button class="tab" onclick="tab('explore')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-magnifying-glass"></use></svg><span>Search</span></button><button class="tab" onclick="tab('downloads')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-download-simple"></use></svg><span>Downloads</span></button><button class="tab" onclick="tab('account')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg><span>Profile</span></button></nav>
+  </section>
+<section class="screen" id="offline">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div>
+    <div class="body center-body tab-pad">
+      <div class="state-circle"><svg class="icon" width="44" height="44" aria-hidden="true"><use href="#i-wifi-slash"></use></svg></div>
+      <h2 class="state-title">You’re offline</h2>
+      <p class="state-text">Connect to Wi-Fi or mobile data to keep streaming. Your downloads still work offline.</p>
+      <div class="state-btns"><button class="btn btn-primary" type="button" onclick="tab('downloads')" >Go to Downloads</button><button class="btn btn-ghost" type="button" onclick="tryAgain()" >Try again</button></div>
+    </div>
+    <nav class="tabbar" aria-label="Tabs"><button class="tab active" onclick="tab('home')" aria-current="page"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house-fill"></use></svg><span>Home</span></button><button class="tab" onclick="tab('explore')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-magnifying-glass"></use></svg><span>Search</span></button><button class="tab" onclick="tab('downloads')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-download-simple"></use></svg><span>Downloads</span></button><button class="tab" onclick="tab('account')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg><span>Profile</span></button></nav>
+  </section>
+<section class="screen" id="explore">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div>
+    <div class="search-wrap"><input class="search-in" id="q" type="search" value="heist" aria-label="Search titles" oninput="renderSearch()" autocomplete="off"></div>
+    <div class="body tab-pad" style="padding-top:12px">
+      <div class="chips" id="searchChips">
+        <button class="chip on" onclick="searchFilter('all', this)">All</button>
+        <button class="chip" onclick="searchFilter('Movie', this)">Movies</button>
+        <button class="chip" onclick="searchFilter('Series', this)">Series</button>
+        <button class="chip" onclick="searchFilter('nollywood', this)">Nollywood</button>
+      </div>
+      <div id="searchOut"></div>
+    </div>
+    <nav class="tabbar" aria-label="Tabs"><button class="tab" onclick="tab('home')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house"></use></svg><span>Home</span></button><button class="tab active" onclick="tab('explore')" aria-current="page"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-magnifying-glass-fill"></use></svg><span>Search</span></button><button class="tab" onclick="tab('downloads')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-download-simple"></use></svg><span>Downloads</span></button><button class="tab" onclick="tab('account')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg><span>Profile</span></button></nav>
+  </section>
+<section class="screen" id="detail">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div><div class="topbar"><button class="back" type="button" onclick="back()" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><h1 class="top-title">Details</h1></div>
+    <div class="body">
+      <div class="backdrop" id="dBackdrop"></div>
+      <h2 class="d-title" id="dTitle"></h2>
+      <div class="d-meta" id="dMeta"></div>
+      <div class="stack">
+        <button class="btn btn-primary" onclick="playCurrent()">Play</button>
+        <button class="btn btn-secondary" id="dlBtn" onclick="downloadCurrent()"></button>
+      </div>
+      <p class="d-desc" id="dDesc"></p>
+      <p class="d-cast" id="dCast"></p>
+      <div class="sec-head"><h2>More like this</h2><button class="link" onclick="openSoon('seeall')">See all</button></div>
+      <div class="rail" id="dMore"></div>
+    </div>
+  </section>
+<section class="screen" id="video">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div><div class="topbar"><button class="back" type="button" onclick="back()" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><h1 class="top-title">Now playing</h1></div>
+    <div class="body">
+      <div class="backdrop wide" id="pBackdrop"></div>
+      <div class="progress" role="progressbar" aria-label="Playback progress"><span id="pBar" style="width:38%"></span></div>
+      <div class="times"><span id="pElapsed">47:12</span><span id="pLeft">-1:16:48</span></div>
+      <div class="ctrls">
+        <button class="skip" onclick="seek(-10)" aria-label="Back 10 seconds"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow-counter-clockwise"></use></svg>10</button>
+        <button class="playbtn" id="pPlay" onclick="togglePlay()" aria-label="Pause"></button>
+        <button class="skip" onclick="seek(10)" aria-label="Forward 10 seconds">10<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow-clockwise"></use></svg></button>
+      </div>
+      <h2 class="p-title-lg" id="pTitle"></h2>
+      <div class="p-meta" id="pMeta"></div>
+      <div class="chips"><button class="chip" onclick="openSoon('audio')">Audio & subtitles</button><button class="chip" id="speedChip" onclick="cycleSpeed()">Speed 1×</button><button class="chip" onclick="openSoon('episodes')">Episodes</button></div>
+      <div class="sec-head"><h2>Up next</h2><button class="link" onclick="openSoon('seeall')">See all</button></div>
+      <div class="rail" id="pNext"></div>
+    </div>
+  </section>
+<section class="screen" id="account">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div><div class="topbar nob"><h1 class="top-title">Account</h1></div>
+    <div class="body tab-pad">
+      <button class="acct-card" onclick="go('profile')"><span class="avatar" id="acctAv">L</span><span><b>Loveday Akunna</b><small id="acctPlan">Standard plan · renews 12 Jan</small></span></button>
+      <button class="srow" onclick="go('parental')"><span class="srow-t"><b>Profiles & parental controls</b><small>4 profiles · Kids mode on</small></span><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-caret-right"></use></svg></button>
+      <button class="srow" onclick="go('subscription')"><span class="srow-t"><b>Subscription</b><small><span id="acctSub">Standard · ₦3,500 / month</span></small></span><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-caret-right"></use></svg></button>
+      <button class="srow" onclick="tab('downloads')"><span class="srow-t"><b>Downloads</b><small>Smart Downloads on · Wi-Fi only</small></span><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-caret-right"></use></svg></button>
+      <button class="srow" onclick="go('notifications')"><span class="srow-t"><b>Notifications</b><small>New episodes, reminders</small></span><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-caret-right"></use></svg></button>
+      <button class="srow" onclick="openSoon('language')"><span class="srow-t"><b>Language & subtitles</b><small>English · Yoruba</small></span><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-caret-right"></use></svg></button>
+      <button class="srow" onclick="openSoon('help')"><span class="srow-t"><b>Help centre</b><small>FAQs and chat support</small></span><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-caret-right"></use></svg></button>
+      <div class="stack pad-t" style="margin-top:16px"><button class="btn btn-ghost" type="button" onclick="signOut()" >Sign out</button></div>
+    </div>
+    <nav class="tabbar" aria-label="Tabs"><button class="tab" onclick="tab('home')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house"></use></svg><span>Home</span></button><button class="tab" onclick="tab('explore')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-magnifying-glass"></use></svg><span>Search</span></button><button class="tab" onclick="tab('downloads')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-download-simple"></use></svg><span>Downloads</span></button><button class="tab active" onclick="tab('account')" aria-current="page"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle-fill"></use></svg><span>Profile</span></button></nav>
+  </section>
+<section class="screen" id="profile">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div><div class="topbar"><button class="back" type="button" onclick="back()" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><h1 class="top-title">Profile</h1></div>
+    <div class="body tab-pad">
+      <div class="p-head"><div class="avatar xl" id="pfAv">L</div><h2 id="pfName">Loveday</h2><p>loveday@example.com · +234 800 000 0000</p></div>
+      <button class="btn btn-secondary" type="button" onclick="go('editprofile')" >Edit profile</button>
+      <div class="sec-head"><h2>My list</h2><button class="link" onclick="openSoon('mylist')">See all</button></div>
+      <div class="rail" id="myList"></div>
+      <h2 class="t-h3" style="margin:20px 0 4px;font-size:15px">Viewing activity</h2>
+      <button class="srow" onclick="openSoon('activity')"><span class="srow-t"><b>Watched this week</b><small>6 titles · 9h 20m</small></span><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-caret-right"></use></svg></button>
+    </div>
+    <nav class="tabbar" aria-label="Tabs"><button class="tab" onclick="tab('home')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house"></use></svg><span>Home</span></button><button class="tab" onclick="tab('explore')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-magnifying-glass"></use></svg><span>Search</span></button><button class="tab" onclick="tab('downloads')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-download-simple"></use></svg><span>Downloads</span></button><button class="tab active" onclick="tab('account')" aria-current="page"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle-fill"></use></svg><span>Profile</span></button></nav>
+  </section>
+<section class="screen" id="editprofile">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div><div class="topbar"><button class="back" type="button" onclick="back()" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><h1 class="top-title">Edit profile</h1></div>
+    <div class="body">
+      <div class="avatar-edit"><div class="avatar xl" id="epAv">L</div><button onclick="openSoon('avatar')">Change avatar</button></div>
+      <label class="field"><span class="field-l">Profile name</span><input class="input" id="epName" value="Loveday" autocomplete="off"></label>
+      <label class="field"><span class="field-l">Email</span><input class="input" value="loveday@example.com" disabled></label>
+      <label class="field"><span class="field-l">Phone</span><input class="input" value="+234 800 000 0000" disabled></label>
+      <span class="field-l" style="margin-top:6px">Display language</span>
+      <div class="chips" id="langChips"><button class="chip on" onclick="pickChip(this)">English</button><button class="chip" onclick="pickChip(this)">Yoruba</button><button class="chip" onclick="pickChip(this)">Igbo</button><button class="chip" onclick="pickChip(this)">Hausa</button></div>
+    </div>
+    <div class="sticky-foot edit-foot"><button class="btn btn-primary" type="button" onclick="saveProfile()" >Save changes</button><button class="btn btn-ghost" type="button" onclick="back()" >Cancel</button></div>
+  </section>
+<section class="screen" id="subscription">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div><div class="topbar"><button class="back" type="button" onclick="back()" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><h1 class="top-title">Subscription</h1></div>
+    <div class="body">
+      <h2 class="hl">Choose your plan</h2>
+      <p class="sub">Cancel anytime. Prices are illustrative.</p>
+      <div id="plans"></div>
+      <button class="srow" style="margin-top:4px" onclick="openSoon('payment')"><span class="srow-t"><b>Payment method</b><small>Card ending 4242 · Change</small></span><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-caret-right"></use></svg></button>
+    </div>
+    <div class="sticky-foot"><button class="btn btn-primary" type="button" onclick="choosePlan()" id="planBtn">Continue with Standard</button><p class="note" id="planNote">Renews monthly on 12 Jan. You can change plans in Account.</p></div>
+  </section>
+<section class="screen" id="parental">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div><div class="topbar"><button class="back" type="button" onclick="back()" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><h1 class="top-title">Parental controls</h1></div>
+    <div class="body">
+      <h3 class="sub-h" style="color:#fff;font-size:15px;margin-top:8px">Kids · maturity rating</h3>
+      <div class="chips" id="ratingChips"><button class="chip" onclick="setRating('All', this)">All</button><button class="chip on" onclick="setRating('7+', this)">7+</button><button class="chip" onclick="setRating('13+', this)">13+</button><button class="chip" onclick="setRating('16+', this)">16+</button><button class="chip" onclick="setRating('18+', this)">18+</button></div>
+      <p class="d-cast" id="ratingNote" style="margin:12px 0 8px">Only titles rated 7+ and below appear on this profile.</p>
+      <div class="set-row"><div class="tx"><b>Profile lock</b><small>Ask for a 4-digit PIN to open this profile</small></div><button class="toggle" role="switch" aria-checked="true" aria-label="Profile lock" onclick="flip(this)"></button></div>
+      <div class="set-row"><div class="tx"><b>PIN for 16+ titles</b><small>Required on every profile in the household</small></div><button class="toggle" role="switch" aria-checked="true" aria-label="PIN for 16+ titles" onclick="flip(this)"></button></div>
+      <div class="set-row"><div class="tx"><b>Autoplay previews</b><small>Turn off for younger viewers</small></div><button class="toggle" role="switch" aria-checked="false" aria-label="Autoplay previews" onclick="flip(this)"></button></div>
+      <div class="set-row"><div class="tx"><b>Viewing activity</b><small>Share a weekly summary with the account owner</small></div><button class="toggle" role="switch" aria-checked="true" aria-label="Viewing activity" onclick="flip(this)"></button></div>
+    </div>
+    <div class="sticky-foot"><button class="btn btn-primary" type="button" onclick="saveParental()" >Save changes</button></div>
+  </section>
+<section class="screen" id="downloads">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div><div class="topbar nob"><h1 class="top-title">Downloads</h1></div>
+    <div class="body tab-pad">
+      <div class="set-row" style="padding-top:0"><div class="tx"><b>Smart Downloads</b><small>Deletes watched episodes and downloads the next one on Wi-Fi</small></div><button class="toggle" id="smartT" role="switch" aria-checked="true" aria-label="Smart Downloads" onclick="flip(this); showToast(this.getAttribute('aria-checked')==='true' ? 'Smart Downloads on' : 'Smart Downloads off')"></button></div>
+      <div class="storage"><div class="bar"><span></span></div><small>ChillFlex 3.4 GB · Free 21.6 GB</small></div>
+      <div id="dlList"></div>
+      <div class="stack" style="margin-top:12px"><button class="btn btn-secondary" type="button" onclick="tab('explore')" >Find more to download</button></div>
+    </div>
+    <nav class="tabbar" aria-label="Tabs"><button class="tab" onclick="tab('home')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house"></use></svg><span>Home</span></button><button class="tab" onclick="tab('explore')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-magnifying-glass"></use></svg><span>Search</span></button><button class="tab active" onclick="tab('downloads')" aria-current="page"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-download-simple-fill"></use></svg><span>Downloads</span></button><button class="tab" onclick="tab('account')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg><span>Profile</span></button></nav>
+  </section>
+<section class="screen" id="downloads-empty">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div>
+    <div class="body center-body tab-pad">
+      <div class="state-circle"><svg class="icon" width="44" height="44" aria-hidden="true"><use href="#i-download-simple"></use></svg></div>
+      <h2 class="state-title">No downloads yet</h2>
+      <p class="state-text">Download films and episodes to watch offline — on the train, on a flight or anywhere data is tight.</p>
+      <div class="state-btns"><button class="btn btn-primary btn-sm" type="button" onclick="tab('explore')" >Find something to download</button></div>
+    </div>
+    <nav class="tabbar" aria-label="Tabs"><button class="tab" onclick="tab('home')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house"></use></svg><span>Home</span></button><button class="tab" onclick="tab('explore')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-magnifying-glass"></use></svg><span>Search</span></button><button class="tab active" onclick="tab('downloads')" aria-current="page"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-download-simple-fill"></use></svg><span>Downloads</span></button><button class="tab" onclick="tab('account')"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg><span>Profile</span></button></nav>
+  </section>
+<section class="screen" id="notifications">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div><div class="topbar"><button class="back" type="button" onclick="back()" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><h1 class="top-title">Notifications</h1></div>
+    <div class="body">
+      <div class="notif-sec">New</div>
+      <button class="list-row" onclick="openTitle('lagosnights')"><span class="thumb th-blue"></span><span class="meta"><b>Lagos Nights — new episode</b><small>S1:E5 is ready to watch · 2h ago</small></span><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-caret-right"></use></svg></button>
+      <button class="list-row" onclick="openPlayer('lastheist')"><span class="thumb th-crimson"></span><span class="meta"><b>Continue “The Last Heist”</b><small>You stopped at 1h 12m · Yesterday</small></span><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-caret-right"></use></svg></button>
+      <div class="notif-sec">Earlier</div>
+      <button class="list-row" onclick="tab('downloads')"><span class="thumb th-purple"></span><span class="meta"><b>Downloaded on Wi-Fi</b><small>Ocean Call is ready offline · Mon</small></span><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-caret-right"></use></svg></button>
+      <button class="srow" onclick="go('subscription')"><span class="srow-t"><b>Your plan renews on 12 Jan</b><small>Standard plan · Manage in Account · Sun</small></span><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-caret-right"></use></svg></button>
+      <div class="stack" style="margin-top:12px"><button class="btn btn-ghost" type="button" onclick="openSoon('notifsettings')" >Notification settings</button></div>
+    </div>
+  </section>
 
-  <!-- Explore -->
-  <div class="screen" id="explore">
-    <div class="header"><button class="back" onclick="go('home')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="logo">Explore</div><div></div></div>
-    <div style="padding:0 20px 20px;">
-      <input class="input" placeholder="Search titles, genres...">
-      <div class="section-title">Top Recommendations</div>
-      <div class="poster" style="width:100%; height:140px; margin-bottom:12px;" onclick="go('video')"><div class="poster-img"></div><div class="poster-label">Thriller · 2022 · 2h</div></div>
-      <div class="poster" style="width:100%; height:140px; margin-bottom:12px;" onclick="go('video')"><div class="poster-img"></div><div class="poster-label">Action · 2025 · 1h 30m</div></div>
-      <div class="poster" style="width:100%; height:140px;" onclick="go('video')"><div class="poster-img"></div><div class="poster-label">Romance · 2024</div></div>
-    </div>
-    <div class="bottom-nav">
-      <div class="nav-item" onclick="go('home')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house"></use></svg></div>Home</div>
-      <div class="nav-item active" onclick="go('explore')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-magnifying-glass-fill"></use></svg></div>Explore</div>
-      <div class="nav-item" onclick="go('downloads')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-download-simple"></use></svg></div>Downloads</div>
-      <div class="nav-item" onclick="go('profile')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg></div>Profile</div>
-    </div>
+  <div class="sheet-backdrop" id="soonBackdrop" onclick="closeSoon()"></div>
+  <div class="sheet" id="soonSheet" role="dialog" aria-modal="true" aria-labelledby="soonTitle">
+    <div class="sheet-handle"></div>
+    <div class="sheet-icon" id="soonIcon"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-film-strip"></use></svg></div>
+    <div class="sheet-title" id="soonTitle">Coming soon</div>
+    <div class="sheet-text" id="soonText"></div>
+    <button class="btn btn-primary" onclick="closeSoon()">Got it</button>
   </div>
-
-  <!-- Video Playback -->
-  <div class="screen" id="video">
-    <div class="header"><button class="back" onclick="go('home')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="logo">Playing</div><div></div></div>
-    <div class="video-player" aria-hidden="true"><svg class="icon" width="48" height="48" aria-hidden="true"><use href="#i-play-fill"></use></svg></div>
-    <div style="padding:0 20px;">
-      <div style="font-size:20px; font-weight:700; margin-bottom:4px;">Video Title</div>
-      <div style="color:var(--muted); font-size:13px; margin-bottom:16px;">Thriller · 2022 · 2h 05m</div>
-      <button class="btn-primary">Play Episode</button>
-      <div style="margin-top:20px; font-size:14px; line-height:1.5; color:var(--muted);">A gripping story of suspense and unexpected twists that will keep you on the edge of your seat.</div>
-      <div class="section-title" style="margin-top:24px;">Similar Titles</div>
-      <div class="row">
-        <div class="poster"><div class="poster-img"></div></div>
-        <div class="poster"><div class="poster-img"></div></div>
-        <div class="poster"><div class="poster-img"></div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Profile -->
-  <div class="screen" id="profile">
-    <div class="header"><div class="logo">Profile</div><div></div></div>
-    <div class="profile-header">
-      <div class="avatar" aria-hidden="true"><svg class="icon" width="40" height="40" aria-hidden="true"><use href="#i-user-circle"></use></svg></div>
-      <div style="font-weight:700; font-size:18px;">Chinazaekpere</div>
-      <div style="color:var(--muted); font-size:13px;">Premium Member</div>
-    </div>
-    <div class="menu-item" onclick="alert('Edit Profile')">Edit Profile <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
-    <div class="menu-item">My Watchlist <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
-    <div class="menu-item">Recently Watched <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
-    <div class="menu-item" onclick="go('downloads')">Downloads <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
-    <div class="menu-item">Settings <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
-    <div class="menu-item">Payment & Subscription <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
-    <div class="menu-item">Help & Support <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
-    <div class="menu-item" style="color:var(--accent);" onclick="go('onboarding')">Log Out</div>
-    <div class="bottom-nav">
-      <div class="nav-item" onclick="go('home')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house"></use></svg></div>Home</div>
-      <div class="nav-item" onclick="go('explore')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-magnifying-glass"></use></svg></div>Explore</div>
-      <div class="nav-item" onclick="go('downloads')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-download-simple"></use></svg></div>Downloads</div>
-      <div class="nav-item active" onclick="go('profile')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle-fill"></use></svg></div>Profile</div>
-    </div>
-  </div>
-  <!-- Downloads -->
-  <div class="screen" id="downloads">
-    <div class="header"><button class="back" onclick="go('home')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="logo">Downloads</div><div></div></div>
-    <div style="padding:0 20px 90px;">
-      <div class="dl-storage">2.4 GB used of 64 GB · Download quality: Standard</div>
-      <div class="section-title">Ready to watch</div>
-      <div class="dl-item" onclick="go('video')">
-        <div class="dl-thumb"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-play-fill"></use></svg></div>
-        <div class="dl-meta"><div class="dl-title">Video Title</div><div class="dl-sub">Thriller · 2h 05m · 1.2 GB</div></div>
-        <div class="dl-chevron" aria-hidden="true"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
-      </div>
-      <div class="dl-item" onclick="go('video')">
-        <div class="dl-thumb"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-play-fill"></use></svg></div>
-        <div class="dl-meta"><div class="dl-title">Series Title · S1 E3</div><div class="dl-sub">Drama · 48m · 420 MB</div></div>
-        <div class="dl-chevron" aria-hidden="true"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
-      </div>
-      <div class="section-title" style="margin-top:24px;">Downloading</div>
-      <div class="dl-item">
-        <div class="dl-thumb"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-download-simple"></use></svg></div>
-        <div class="dl-meta"><div class="dl-title">Action Title</div><div class="dl-sub">62% · 1 of 1 · Wi-Fi only</div><div class="dl-bar"><span style="width:62%"></span></div></div>
-      </div>
-      <div style="margin-top:24px; text-align:center; color:var(--muted); font-size:13px; line-height:1.5;">Downloads are available offline for 30 days. Titles you have watched can be removed to free up space.</div>
-    </div>
-    <div class="bottom-nav">
-      <div class="nav-item" onclick="go('home')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house"></use></svg></div>Home</div>
-      <div class="nav-item" onclick="go('explore')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-magnifying-glass"></use></svg></div>Explore</div>
-      <div class="nav-item active" onclick="go('downloads')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-download-simple-fill"></use></svg></div>Downloads</div>
-      <div class="nav-item" onclick="go('profile')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg></div>Profile</div>
-    </div>
-  </div>
+  <div class="toast" id="toast" role="status"></div>
 </div>
-
+<div class="proto-states" aria-label="Prototype states"><span>Prototype states:</span>
+  <button onclick="showState('loading')">Loading</button><button onclick="showState('offline')">Offline</button><button onclick="showState('downloads-empty')">Empty downloads</button><button onclick="showState('noresults')">No results</button><button onclick="showState('splash')">Restart</button></div>
 <script>
-function go(screen) {
+const DATA = {"TITLES": {"harmattan": {"n": "Harmattan", "art": 0, "type": "Movie", "year": 2024, "dur": "1h 52m", "rating": 8.0, "age": "13+", "size": "1.4 GB", "meta": "Movie · 2024 · Drama · 1h 52m", "genre": "Drama", "tags": "drama family nollywood", "desc": "A daughter returns to Kano for the dry season and finds the family compound hiding more than dust.", "cast": "Cast: Zainab Musa, Ibrahim Sule, Hauwa Lawal · Director: A. Danjuma"}, "thirdmainland": {"n": "Third Mainland", "art": 1, "type": "Movie", "year": 2024, "dur": "2h 4m", "rating": 8.1, "age": "16+", "size": "1.9 GB", "meta": "Movie · 2024 · Action", "genre": "Action", "tags": "action heist thriller", "desc": "A courier has one night to cross Lagos with a package worth more than the bridge she is racing over.", "cast": "Cast: Femi Adebayo, Chioma Eze, Sade Bakare · Director: K. Ojo"}, "oceancall": {"n": "Ocean Call", "art": 2, "type": "Movie", "year": 2023, "dur": "1h 36m", "rating": 7.6, "age": "13+", "size": "1.1 GB", "meta": "Movie · 2023 · Romance · 1h 36m", "genre": "Romance", "tags": "romance drama", "desc": "Two radio operators on opposite coasts keep each other company through one long, stormy season.", "cast": "Cast: Nneka Obi, Tolu Alade · Director: R. Mensah"}, "lagosnights": {"n": "Lagos Nights", "art": 3, "type": "Series", "year": 2025, "dur": "S1 · 8 episodes", "rating": 8.2, "age": "13+", "size": "620 MB", "meta": "Series · 2025 · Drama · 1 season", "genre": "Drama", "tags": "drama series nollywood", "desc": "After dark, four strangers in Lagos are pulled into the same story, one night and one episode at a time.", "cast": "Cast: Bisi Coker, Emeka Nwosu, Lara Dada · Creator: T. Ajayi"}, "lastheist": {"n": "The Last Heist", "art": 4, "type": "Movie", "year": 2025, "dur": "2h 4m", "rating": 8.4, "age": "16+", "size": "1.8 GB", "meta": "Movie · 2025 · Thriller · 2h 4m", "genre": "Thriller", "tags": "heist thriller crime", "desc": "A retired safe-cracker is pulled back for one final job, her old crew must outwit a rival gang and the man who betrayed them.", "cast": "Cast: Ada Okafor, Tunde Bello, Kemi Ade · Director: N. Eze"}, "saltwater": {"n": "Saltwater Queen", "art": 5, "type": "Movie", "year": 2025, "dur": "2h 10m", "rating": 7.8, "age": "13+", "size": "1.7 GB", "meta": "Movie · 2025 · Fantasy · 2h 10m", "genre": "Fantasy", "tags": "fantasy nollywood epic", "desc": "A fishing village's last heir bargains with the tide for her people's future.", "cast": "Cast: Ngozi Ibe, Chidi Okoro · Director: M. Aluko"}, "redearth": {"n": "Red Earth", "art": 6, "type": "Documentary", "year": 2025, "dur": "52m", "rating": 8.0, "age": "7+", "size": "640 MB", "meta": "Documentary · 2025 · 52m", "genre": "Documentary", "tags": "heist documentary nature", "desc": "A year with the farmers and artisans who work the red soils of south-east Nigeria.", "cast": "Narrated by Kunle Ade · Director: P. Obi"}, "kingmaker": {"n": "Kingmaker", "art": 7, "type": "Movie", "year": 2023, "dur": "2h 18m", "rating": 8.3, "age": "16+", "size": "2.0 GB", "meta": "Movie · 2023 · Crime drama", "genre": "Crime drama", "tags": "heist crime drama nollywood", "desc": "Behind every crown is someone holding the ledger. This is his story.", "cast": "Cast: Segun Arinze, Kemi Ade, Dayo Bello · Director: J. Okoye"}, "heistseason": {"n": "Heist Season", "art": 1, "type": "Series", "year": 2024, "dur": "2 seasons", "rating": 7.9, "age": "16+", "size": "580 MB", "meta": "Series · 2024 · 2 seasons", "genre": "Heist", "tags": "heist series crime", "desc": "Every December, the same crew plans one more job. Every December, it goes a little wrong.", "cast": "Cast: Tunde Bello, Chioma Eze · Creator: N. Eze"}}, "ORDER": ["lastheist", "heistseason", "kingmaker", "thirdmainland", "redearth", "harmattan", "oceancall", "lagosnights", "saltwater"]};
+
+const T = DATA.TITLES, ORDER = DATA.ORDER;
+const ico = (n, s) => '<svg class="icon" width="'+s+'" height="'+s+'" aria-hidden="true"><use href="#i-'+n+'"></use></svg>';
+const $ = id => document.getElementById(id);
+const SOON = {
+  seeall: ['film-strip', 'See all', 'Full browse lists'],
+  forgot: ['lock-simple', 'Forgot password', 'Resetting your password by email'],
+  apple: ['device-mobile', 'Sign in with Apple', 'Apple sign-in'],
+  google: ['user', 'Sign in with Google', 'Google sign-in'],
+  addprofile: ['users', 'Add profile', 'Creating another profile'],
+  avatar: ['user-circle', 'Change avatar', 'Picking a new avatar'],
+  mylist: ['plus', 'My list', 'The full My list page'],
+  activity: ['chat-circle-text', 'Viewing activity', 'The weekly viewing report'],
+  language: ['chat-circle-text', 'Language & subtitles', 'Choosing audio and subtitle languages'],
+  help: ['lifebuoy', 'Help centre', 'FAQs and chat support'],
+  payment: ['lock-simple', 'Payment method', 'Changing your card'],
+  notifsettings: ['bell', 'Notification settings', 'Choosing which alerts you get'],
+  audio: ['chat-circle-text', 'Audio & subtitles', 'Choosing an audio track and subtitles'],
+  episodes: ['film-strip', 'Episodes', 'The episode picker']
+};
+let stack = [];
+function go(screen, opts) {
+  opts = opts || {};
+  closeSoon();
+  if (screen === 'onboarding-1') screen = 'onboarding';
+  const el = $(screen);
+  if (!el || !el.classList.contains('screen')) { openSoon(screen); return; }
+  const cur = document.querySelector('.screen.active');
+  if (cur && cur.id !== screen && !opts.replace) stack.push(cur.id);
+  if (opts.replace) stack = [];
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(screen).classList.add('active');
+  el.classList.add('active');
+  el.querySelectorAll('.body').forEach(b => { b.scrollTop = 0; });
+  if (screen !== 'video') stopTimer();
 }
+function back() {
+  const id = stack.pop() || 'home';
+  closeSoon();
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  ($(id) || $('home')).classList.add('active');
+  if (id !== 'video') stopTimer();
+}
+function tab(id) { go(id === 'downloads' ? syncDownloadsScreen() : id, {replace: true}); }
+function goHome() { go('home', {replace: true}); }
+function signOut() { stack = []; go('onboarding', {replace: true}); }
+function openSoon(key) {
+  const d = SOON[key] || ['film-strip', key.charAt(0).toUpperCase() + key.slice(1), 'This screen'];
+  $('soonIcon').innerHTML = ico(d[0], 28);
+  $('soonTitle').textContent = d[1] + ' — coming soon';
+  $('soonText').textContent = d[2] + " isn't designed in the Figma file yet, so it isn't built in this prototype.";
+  $('soonBackdrop').classList.add('open');
+  $('soonSheet').classList.add('open');
+}
+function closeSoon() { $('soonBackdrop').classList.remove('open'); $('soonSheet').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSoon(); });
+let toastT;
+function showToast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); }
+function flip(el) { el.setAttribute('aria-checked', el.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); }
+function pickChip(el) { el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('on')); el.classList.add('on'); }
+
+/* ---------- auth ---------- */
+function createAccount() {
+  const e = $('suEmail').value.trim();
+  $('verifyEmail').textContent = e || 'loveday@example.com';
+  go('verify');
+}
+function verifyEmail() { showToast('Email verified'); go('created', {replace: true}); }
+function pickProfile(n) { showToast('Watching as ' + n); goHome(); }
+
+/* ---------- home ---------- */
+let myList = ['harmattan', 'redearth', 'oceancall'];
+let homeF = 'all';
+const posterHTML = k => '<button class="poster-card" onclick="openTitle(\''+k+'\')"><span class="poster art'+T[k].art+'"><span class="p-title">'+T[k].n.toUpperCase()+'</span></span><span class="poster-cap">'+T[k].n+'</span></button>';
+const matchF = (k, f) => f === 'all' || T[k].type === f || T[k].tags.split(' ').indexOf(f) > -1;
+function railHTML(title, keys) {
+  const list = keys.filter(k => matchF(k, homeF));
+  if (!list.length) return '';
+  return '<div class="sec-head"><h2>'+title+'</h2><button class="link" onclick="openSoon(\'seeall\')">See all</button></div><div class="rail">'+list.map(posterHTML).join('')+'</div>';
+}
+function renderHome() {
+  $('homeRails').innerHTML = railHTML('Continue watching', ['lastheist', 'oceancall', 'harmattan']) +
+    railHTML('Trending in Nigeria', ['thirdmainland', 'saltwater', 'kingmaker', 'redearth', 'lagosnights']) +
+    railHTML('Because you watched The Last Heist', ['kingmaker', 'heistseason', 'thirdmainland']);
+  const empty = !$('homeRails').innerHTML;
+  if (empty) $('homeRails').innerHTML = '<p class="sub" style="margin-top:20px">Nothing here yet.</p>';
+}
+function homeFilter(f, el) { homeF = f; pickChip(el); renderHome(); }
+function toggleList() {
+  const i = myList.indexOf('lagosnights');
+  if (i > -1) { myList.splice(i, 1); showToast('Removed from My List'); } else { myList.unshift('lagosnights'); showToast('Added to My List'); }
+  renderList();
+}
+function renderList() {
+  const on = myList.indexOf('lagosnights') > -1;
+  $('listBtn').innerHTML = ico(on ? 'check' : 'plus', 18) + (on ? 'In My List' : 'My List');
+  $('myList').innerHTML = myList.map(posterHTML).join('');
+}
+function tryAgain() { showToast('Back online'); goHome(); }
+
+/* ---------- search ---------- */
+let sF = 'all';
+function searchFilter(f, el) { sF = f; pickChip(el); renderSearch(); }
+function renderSearch() {
+  const q = $('q').value.trim().toLowerCase();
+  const res = ORDER.filter(k => matchF(k, sF) && (!q || T[k].n.toLowerCase().indexOf(q) > -1 || T[k].tags.indexOf(q) > -1 || T[k].meta.toLowerCase().indexOf(q) > -1));
+  if (!res.length) {
+    const tries = [['Heist movies', 'heist'], ['Thrillers', 'thriller'], ['Nollywood comedy', 'nollywood'], ['Afro-noir', 'crime']];
+    $('searchOut').innerHTML = '<div class="empty-search"><div class="state-circle">'+ico('magnifying-glass', 44)+'</div><h2 class="state-title">No results for “'+esc($('q').value.trim())+'”</h2><p class="state-text" style="margin:0 auto 4px">Check the spelling or try a title, actor, genre or language.</p><div class="try">Try searching for</div><div class="try-chips">'+tries.map(t => '<button class="chip" onclick="setQuery(\''+t[1]+'\')">'+t[0]+'</button>').join('')+'</div></div>';
+    return;
+  }
+  $('searchOut').innerHTML = '<div class="count">'+res.length+' result'+(res.length>1?'s':'')+(q ? ' for “'+esc($('q').value.trim())+'”' : '')+'</div>' +
+    res.map(k => '<button class="list-row" onclick="openTitle(\''+k+'\')"><span class="thumb th-crimson"></span><span class="meta"><b>'+T[k].n+'</b><small>'+T[k].meta+'</small></span>'+ico('caret-right', 20)+'</button>').join('');
+}
+function setQuery(v) { $('q').value = v; sF = 'all'; document.querySelectorAll('#searchChips .chip').forEach((c, i) => c.classList.toggle('on', i === 0)); renderSearch(); }
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&','<':'<','>':'>','"':'"'}[c]));
+
+/* ---------- title detail ---------- */
+let cur = 'lastheist';
+function openTitle(k) { fillDetail(k); go('detail'); }
+function fillDetail(k) {
+  cur = k; const t = T[k];
+  $('dBackdrop').className = 'backdrop art' + t.art;
+  $('dBackdrop').innerHTML = '<span class="poster art'+t.art+'"><span class="p-title">'+t.n.toUpperCase()+'</span></span>';
+  $('dTitle').textContent = t.n;
+  $('dMeta').innerHTML = '<span class="star">'+ico('star-fill', 14)+t.rating.toFixed(1)+'</span><span>'+t.year+'</span><span>'+t.dur+'</span><span class="age">'+t.age+'</span>';
+  $('dDesc').textContent = t.desc; $('dCast').textContent = t.cast;
+  $('dlBtn').textContent = 'Download · ' + t.size;
+  $('dMore').innerHTML = ['kingmaker', 'thirdmainland', 'redearth', 'harmattan', 'saltwater'].filter(x => x !== k).slice(0, 4).map(posterHTML).join('');
+}
+function playCurrent() { openPlayer(cur); }
+let dls = [
+  {k: 'lastheist', t: 'The Last Heist', m: 'Movie · 2h 4m · 1.8 GB', th: 'th-crimson', s: 'ready'},
+  {k: 'lagosnights', t: 'Lagos Nights — S1:E3', m: 'Episode · 48m · 620 MB', th: 'th-blue', s: 'ready'},
+  {k: 'lagosnights', t: 'Lagos Nights — S1:E4', m: 'Downloading 64% · 390 MB', th: 'th-teal', s: 'busy'},
+  {k: 'oceancall', t: 'Ocean Call', m: 'Movie · 1h 36m · 1.1 GB', th: 'th-purple', s: 'ready'}
+];
+function downloadCurrent() {
+  const t = T[cur];
+  if (dls.some(d => d.k === cur)) { showToast('Already in your Downloads'); tab('downloads'); return; }
+  dls.push({k: cur, t: t.n, m: t.type + ' · ' + t.dur + ' · ' + t.size, th: 'th-crimson', s: 'ready'});
+  renderDownloads(); showToast('Added to Downloads');
+}
+
+/* ---------- downloads ---------- */
+function renderDownloads() {
+  $('dlList').innerHTML = dls.map((d, i) => '<button class="list-row" onclick="openDownload('+i+')"><span class="thumb '+d.th+'"></span><span class="meta"><b>'+d.t+'</b><small>'+d.m+'</small></span>'+ico('caret-right', 20)+'</button>').join('');
+}
+function openDownload(i) { const d = dls[i]; if (d.s === 'busy') { showToast('Still downloading — 64% done'); return; } openPlayer(d.k); }
+function syncDownloadsScreen() { return dls.length ? 'downloads' : 'downloads-empty'; }
+
+/* ---------- player ---------- */
+let pk = 'thirdmainland', elapsed = 2832, total = 7440, playing = false, speed = 1, timer = null;
+const SPEEDS = [1, 1.25, 1.5, 0.75];
+const dur = s => { const m = /(?:(\d+)h)?\s*(?:(\d+)m)?/.exec(s); return ((+m[1] || 0) * 60 + (+m[2] || 0)) * 60; };
+const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(ss).padStart(2, '0'); };
+function fillPlayer(k) {
+  pk = k; const t = T[k];
+  const d = dur(t.dur); total = d || 3000;
+  elapsed = (k === 'thirdmainland') ? 2832 : Math.floor(total * 0.38);
+  $('pBackdrop').className = 'backdrop wide art' + t.art;
+  $('pBackdrop').innerHTML = '<span class="poster art'+t.art+'"><span class="p-title">'+t.n.toUpperCase()+'</span></span>';
+  $('pTitle').textContent = t.n;
+  $('pMeta').textContent = t.type + ' · ' + t.genre + ' · ' + t.year + ' · Subtitles: English, Yoruba';
+  $('pNext').innerHTML = ['oceancall', 'saltwater', 'lagosnights', 'kingmaker'].filter(x => x !== k).slice(0, 3).map(posterHTML).join('');
+  speed = 1; $('speedChip').textContent = 'Speed 1×';
+  paintPlayer();
+}
+function openPlayer(k) {
+  fillPlayer(k);
+  go('video');
+  setPlaying(true);
+}
+function setPlaying(p) {
+  playing = p;
+  $('pPlay').innerHTML = ico(p ? 'pause-fill' : 'play-fill', 28);
+  $('pPlay').setAttribute('aria-label', p ? 'Pause' : 'Play');
+  stopTimer();
+  if (p) timer = setInterval(() => { elapsed += speed; if (elapsed >= total) { elapsed = total; setPlaying(false); } paintPlayer(); }, 1000);
+  paintPlayer();
+}
+function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+function togglePlay() { setPlaying(!playing); }
+function seek(d) { elapsed = Math.min(total, Math.max(0, elapsed + d)); paintPlayer(); }
+function cycleSpeed() { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; $('speedChip').textContent = 'Speed ' + speed + '×'; }
+function paintPlayer() {
+  $('pBar').style.width = (elapsed / total * 100).toFixed(1) + '%';
+  $('pElapsed').textContent = fmt(elapsed);
+  $('pLeft').textContent = '-' + fmt(total - elapsed);
+}
+
+/* ---------- profile ---------- */
+function saveProfile() {
+  const n = $('epName').value.trim() || 'Loveday';
+  $('pfName').textContent = n; $('pfAv').textContent = $('epAv').textContent = n.charAt(0).toUpperCase();
+  showToast('Profile saved'); back();
+}
+const PLANS = [
+  {n: 'Mobile', p: '₦2,200/mo', d: 'SD · 1 phone · downloads on 1 phone', m: '₦2,200 / month'},
+  {n: 'Standard', p: '₦3,500/mo', d: 'HD · 2 screens · downloads on 2 phones', m: '₦3,500 / month'},
+  {n: 'Premium', p: '₦5,000/mo', d: '4K · 4 screens · downloads on 4 devices', m: '₦5,000 / month'}
+];
+let plan = 1, planSaved = 1;
+function renderPlans() {
+  $('plans').innerHTML = PLANS.map((p, i) => '<button class="plan'+(i === plan ? ' on' : '')+'" role="radio" aria-checked="'+(i === plan)+'" onclick="selectPlan('+i+')"><span class="head"><span>'+p.n+'</span><span>'+p.p+'</span></span><small>'+p.d+'</small></button>').join('');
+  $('planBtn').textContent = (plan === planSaved ? 'Continue with ' : 'Switch to ') + PLANS[plan].n;
+}
+function selectPlan(i) { plan = i; renderPlans(); }
+function choosePlan() {
+  planSaved = plan;
+  $('acctPlan').textContent = PLANS[plan].n + ' plan · renews 12 Jan';
+  $('acctSub').textContent = PLANS[plan].n + ' · ' + PLANS[plan].m;
+  showToast(PLANS[plan].n + ' plan selected'); renderPlans(); back();
+}
+function setRating(r, el) { pickChip(el); $('ratingNote').textContent = r === 'All' ? 'Every title appears on this profile.' : 'Only titles rated ' + r + ' and below appear on this profile.'; }
+function saveParental() { showToast('Parental controls saved'); back(); }
+
+/* ---------- prototype states ---------- */
+function showState(s) {
+  stack = [];
+  if (s === 'noresults') { $('q').value = 'zzxq heist'; sF = 'all'; document.querySelectorAll('#searchChips .chip').forEach((c, i) => c.classList.toggle('on', i === 0)); renderSearch(); go('explore', {replace: true}); return; }
+  if (s === 'downloads-empty') { go('downloads-empty', {replace: true}); return; }
+  if (s === 'splash') { $('q').value = 'heist'; renderSearch(); go('splash', {replace: true}); startSplash(); return; }
+  go(s, {replace: true});
+  if (s === 'loading') setTimeout(() => { if ($('loading').classList.contains('active')) goHome(); }, 3000);
+}
+let splashT;
+function startSplash() { clearTimeout(splashT); splashT = setTimeout(() => { if ($('splash').classList.contains('active')) go('onboarding', {replace: true}); }, 2400); }
+window.addEventListener('offline', () => { if ($('home').classList.contains('active')) go('offline', {replace: true}); });
+
+renderHome(); renderList(); renderSearch(); fillDetail('lastheist'); renderDownloads(); renderPlans();
+fillPlayer('thirdmainland'); setPlaying(false);
+startSplash();
+
 </script>
 </body>
 </html>
