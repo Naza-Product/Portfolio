@@ -7,21 +7,26 @@
 <title>MustardPay — Full Interactive</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+
 :root {
   --bg: #0F0F0F;
   --surface: #1A1A1A;
   --card: #222222;
   --mustard: #E8B923;
   --mustard-dark: #C49A0A;
+  --ink: #111111;
   --text: #FFFFFF;
   --muted: #9CA3AF;
   --border: rgba(255,255,255,0.08);
   --success: #22C55E;
+  --success-bg: #16321F;
+  --danger-bg: #6B1C1C;
+  --chip: #2A2A2A;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   background: #111;
-  font-family: 'Inter', sans-serif;
+  font-family: Inter, sans-serif;
   color: var(--text);
   display: flex;
   justify-content: center;
@@ -30,133 +35,179 @@ body {
 }
 .phone {
   width: 390px;
-  min-height: 844px;
+  height: 844px;
   background: var(--bg);
   border-radius: 40px;
   border: 1px solid #333;
   overflow: hidden;
   position: relative;
   box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
 }
 .status-bar {
   height: 48px;
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 12px 24px 0;
   font-weight: 600;
   font-size: 14px;
+  z-index: 2;
 }
-.screen { display: none; height: 100%; padding-bottom: 80px; }
-.screen.active { display: block; }
-.header {
-  padding: 12px 20px 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.status-icons { display: flex; align-items: center; gap: 6px; color: var(--text); }
+.status-icons svg { display: block; fill: currentColor; }
+.screen { display: none; flex: 1; min-height: 0; flex-direction: column; overflow: hidden; }
+.screen.active { display: flex; }
+.screen-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 24px; -webkit-overflow-scrolling: touch; }
+.screen-body.tab-pad { padding-bottom: 96px; }
+.screen-body.center { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.icon { display: block; fill: currentColor; flex-shrink: 0; }
+.topbar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 16px 12px; flex-shrink: 0; min-height: 56px;
 }
-.logo { font-weight: 800; font-size: 20px; color: var(--mustard); letter-spacing: -0.5px; }
-.back { background: none; border: none; color: white; font-size: 22px; cursor: pointer; }
+.page-title { flex: 1; font-weight: 700; font-size: 20px; color: var(--text); line-height: 1.2; }
+.topbar-end { width: 44px; flex-shrink: 0; }
+.icon-btn {
+  width: 44px; height: 44px; border: none; border-radius: 50%;
+  background: var(--surface); color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0; padding: 0; line-height: 0;
+}
+.icon-btn.ghost { background: transparent; }
+.home-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 20px 16px; flex-shrink: 0;
+}
+.home-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #3A2E08; color: var(--mustard);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px; flex-shrink: 0; cursor: pointer; border: none;
+}
+.home-greet { flex: 1; min-width: 0; }
+.home-greet .hello { font-size: 12px; color: var(--muted); }
+.home-greet .name { font-size: 18px; font-weight: 700; }
+.home-actions { display: flex; gap: 8px; }
 .balance-card {
-  margin: 0 20px 24px;
+  margin: 0 20px 20px;
   background: linear-gradient(135deg, var(--mustard) 0%, var(--mustard-dark) 100%);
   border-radius: 20px;
-  padding: 24px;
-  color: #111;
+  padding: 20px;
+  color: var(--ink);
 }
+.balance-head { display: flex; align-items: center; justify-content: space-between; }
 .balance-label { font-size: 13px; font-weight: 500; opacity: 0.75; }
-.balance-amount { font-size: 34px; font-weight: 800; margin: 4px 0 16px; }
-.balance-actions { display: flex; gap: 10px; }
+.eye-btn {
+  width: 44px; height: 44px; border: none; border-radius: 50%;
+  background: rgba(0,0,0,0.08); color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; padding: 0;
+}
+.balance-amount { font-size: 32px; font-weight: 800; margin: 4px 0 6px; letter-spacing: -0.5px; }
+.balance-account { font-size: 12px; opacity: 0.75; margin-bottom: 16px; }
+.balance-actions { display: flex; gap: 12px; }
 .bal-btn {
-  flex: 1; padding: 10px; background: rgba(0,0,0,0.18); border: none; border-radius: 12px;
-  font-weight: 600; font-size: 13px; cursor: pointer; color: #111;
+  flex: 1; height: 48px; border: none; border-radius: 12px;
+  font-weight: 600; font-size: 14px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
 }
-.section { padding: 0 20px 20px; }
-.section-title { font-weight: 700; font-size: 16px; margin-bottom: 12px; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+.bal-btn .icon { width: 16px; height: 16px; }
+.bal-btn.add { background: var(--ink); color: #fff; }
+.bal-btn.send { background: rgba(255,255,255,0.55); color: var(--ink); }
+.section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 8px 0 12px;
 }
-.action-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+.section-title { font-weight: 700; font-size: 16px; color: var(--text); }
+.see-all { background: none; border: none; color: var(--mustard); font-weight: 600; font-size: 14px; cursor: pointer; }
+.qa-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.action-item { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; width: 80px; }
 .action-icon {
-  width: 56px; height: 56px; border-radius: 16px; background: var(--card);
-  display: flex; align-items: center; justify-content: center; font-size: 22px;
-  border: 1px solid var(--border);
+  width: 56px; height: 56px; border-radius: 16px; background: var(--surface);
+  display: flex; align-items: center; justify-content: center; color: var(--text);
 }
-.action-label { font-size: 11px; color: var(--muted); text-align: center; }
-.tx-item {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 14px 0; border-bottom: 1px solid var(--border);
+.action-label { font-size: 12px; color: var(--muted); text-align: center; }
+.tx-item, .list-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 0;
 }
-.tx-left { display: flex; align-items: center; gap: 12px; }
-.tx-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.tx-icon, .list-icon {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--card);
+  display: flex; align-items: center; justify-content: center; color: var(--text); flex-shrink: 0;
+}
+.tx-icon.credit { background: var(--success-bg); color: var(--success); }
+.tx-meta { flex: 1; min-width: 0; }
 .tx-name { font-weight: 600; font-size: 14px; }
-.tx-date { font-size: 12px; color: var(--muted); }
-.tx-amount { font-weight: 700; font-size: 14px; }
+.tx-date { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.tx-amount { font-weight: 700; font-size: 14px; color: var(--text); }
 .tx-amount.credit { color: var(--success); }
-.tx-amount.debit { color: #EF4444; }
+.list-row { cursor: pointer; }
+.list-row .icon-trail { color: var(--muted); }
 .bottom-nav {
   position: absolute; bottom: 0; left: 0; right: 0; height: 72px;
-  background: rgba(15,15,15,0.95); backdrop-filter: blur(12px);
+  background: rgba(15,15,15,0.96); backdrop-filter: blur(12px);
   border-top: 1px solid var(--border);
   display: flex; justify-content: space-around; align-items: center; padding-bottom: 8px;
 }
 .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; color: var(--muted); cursor: pointer; }
 .nav-item.active { color: var(--mustard); }
-.nav-icon { font-size: 20px; }
-.btn-primary {
-  width: 100%; height: 52px; background: var(--mustard); border: none; border-radius: 12px;
-  color: #111; font-weight: 700; font-size: 16px; cursor: pointer; margin-top: 16px;
+.nav-icon { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; line-height: 0; }
+.btn-primary, .btn-secondary, .btn-danger {
+  width: 100%; height: 52px; border: none; border-radius: 12px;
+  font-weight: 700; font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
 }
-.input {
-  width: 100%; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border);
-  border-radius: 12px; color: white; font-size: 15px; margin-bottom: 12px;
+.btn-primary { background: var(--mustard); color: var(--ink); }
+.btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn-danger { background: var(--danger-bg); color: #FECACA; }
+.btn-stack { display: flex; flex-direction: column; gap: 12px; margin-top: auto; padding-top: 16px; width: 100%; }
+.input, .search {
+  width: 100%; padding: 14px 16px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 12px;
+  color: white; font-size: 15px; font-family: inherit;
 }
-.contact {
-  display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer;
+.input:focus, .search:focus, .input:focus-visible { outline: none; border-color: var(--mustard); }
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.field .help { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px; }
+.chip {
+  border: none; background: var(--chip); color: var(--text);
+  border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600;
+  cursor: pointer; font-family: inherit;
 }
-.contact-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--mustard); color: #111; display: flex; align-items: center; justify-content: center; font-weight: 700; }
-
-.sheet-backdrop { display:none; position:absolute; inset:0; background:rgba(0,0,0,.6); z-index:50; }
-.sheet-backdrop.open { display:block; }
-.sheet {
-  position:absolute; left:0; right:0; bottom:0; z-index:51; background:var(--surface);
-  border-radius:24px 24px 0 0; border-top:1px solid var(--border); padding:14px 24px 32px;
-  text-align:center; transform:translateY(105%); transition:transform .28s ease; visibility:hidden;
+.chip.on { background: var(--mustard); color: var(--ink); }
+.alert {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 16px; border-radius: 12px; font-size: 13px; line-height: 1.4;
+  background: var(--surface); color: var(--text); margin: 12px 0;
 }
-.sheet.open { transform:translateY(0); visibility:visible; }
-.sheet-handle { width:40px; height:4px; border-radius:4px; background:#444; margin:0 auto 20px; }
-.sheet-icon { width:64px; height:64px; border-radius:20px; background:var(--card); border:1px solid var(--border); margin:0 auto 14px; display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--mustard); }
-.sheet-title { font-size:20px; font-weight:800; margin-bottom:6px; }
-.sheet-text { color:var(--muted); font-size:14px; line-height:1.5; margin-bottom:6px; }
-
-.icon { display:block; fill:currentColor; flex-shrink:0; }
-.status-icons { display:flex; align-items:center; gap:6px; color:var(--text); }
-.status-icons svg { display:block; fill:currentColor; }
-.nav-icon { display:flex; align-items:center; justify-content:center; width:24px; height:24px; font-size:unset; line-height:0; }
-.action-icon { color:var(--text); }
-.action-icon .icon { width:24px; height:24px; }
-.tx-icon { color:var(--text); }
-.tx-icon .icon { width:20px; height:20px; }
-.back { display:inline-flex; align-items:center; justify-content:center; line-height:0; }
-.back .icon { width:22px; height:22px; }
-.header-icon-btn { background:none; border:none; color:var(--text); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; line-height:0; }
-.sheet-icon .icon { width:28px; height:28px; }
-
-.bal-btn {
-  display:flex; align-items:center; justify-content:center; gap:6px;
+.alert .icon { margin-top: 1px; }
+.alert.success { background: var(--success-bg); color: #D1FADF; }
+.alert.info { background: var(--surface); }
+.steps { display: flex; gap: 8px; margin: 8px 0 20px; }
+.steps span { flex: 1; height: 4px; border-radius: 2px; background: var(--card); }
+.steps span.on { background: var(--mustard); }
+.logo-mark {
+  width: 72px; height: 72px; border-radius: 20px; background: var(--mustard);
+  color: var(--ink); display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 36px;
 }
-.bal-btn .icon { width:16px; height:16px; }
+.hero-icon {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: #3A2E08; color: var(--mustard);
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+}
+.hero-icon.ok { background: var(--success-bg); color: var(--success); }
+.hero-icon.err { background: #3A1515; color: #F87171; }
+.display { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin: 16px 0 8px; }
+.muted { color: var(--muted); line-height: 1.5; }
 .identity-card {
-  margin: 8px 20px 20px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  background: var(--card); border-radius: 16px; padding: 16px;
+  display: flex; align-items: center; gap: 16px; margin-bottom: 8px;
 }
 .identity-avatar {
   width: 56px; height: 56px; border-radius: 50%;
@@ -167,27 +218,21 @@ body {
 .identity-name { font-weight: 700; font-size: 16px; }
 .identity-meta { font-size: 12px; color: var(--success); margin-top: 2px; }
 .virtual-card {
-  margin: 0 20px 20px;
-  height: 200px;
-  padding: 24px;
-  border-radius: 20px;
+  height: 200px; padding: 24px; border-radius: 20px;
   border: 1px solid var(--border);
   background: linear-gradient(135deg, #3A2E08 0%, #1A1A1C 55%, #0F0F10 100%);
   display: flex; flex-direction: column; justify-content: space-between;
-  position: relative;
-  overflow: hidden;
+  position: relative; overflow: hidden; margin-bottom: 20px;
 }
 .virtual-card.frozen { filter: grayscale(0.3); opacity: 0.7; }
-.virtual-card-top, .virtual-card-bottom {
-  display: flex; justify-content: space-between; align-items: center;
-}
+.virtual-card-top, .virtual-card-bottom { display: flex; justify-content: space-between; align-items: center; }
 .virtual-card-brand { font-weight: 700; color: var(--mustard); font-size: 16px; }
 .virtual-card-type { font-size: 12px; color: var(--muted); }
-.virtual-card-chip { width: 44px; height: 32px; border-radius: 6px; background: #C49A0A; }
+.virtual-card-chip { width: 44px; height: 32px; border-radius: 6px; background: var(--mustard-dark); }
 .virtual-card-num { font-weight: 700; font-size: 20px; letter-spacing: 1px; }
 .virtual-card-name, .virtual-card-exp { font-size: 12px; color: var(--muted); letter-spacing: 0.4px; }
 .virtual-card-badge {
-  position: absolute; top: 16px; right: 16px;
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
   background: rgba(0,0,0,0.55); color: var(--text);
   border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600;
   display: none; align-items: center; gap: 6px;
@@ -197,12 +242,11 @@ body {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 12px 0;
 }
-.toggle-row .toggle-text { flex: 1; min-width: 0; }
 .toggle-title { font-weight: 600; font-size: 14px; }
 .toggle-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .toggle {
   width: 48px; height: 28px; border-radius: 999px; border: none; padding: 2px;
-  background: #3A3A3A; cursor: pointer; flex-shrink: 0; position: relative;
+  background: #3A3A3A; cursor: pointer; flex-shrink: 0;
 }
 .toggle::after {
   content: ""; display: block; width: 24px; height: 24px; border-radius: 50%;
@@ -211,9 +255,95 @@ body {
 .toggle.on { background: var(--mustard); }
 .toggle.on::after { transform: translateX(20px); }
 .spend-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); cursor: pointer; }
-.spend-row .tx-icon { border-radius: 50%; width: 44px; height: 44px; }
-.spend-row .spend-meta { flex: 1; min-width: 0; }
-.spend-row .icon-trail { color: var(--muted); }
+.kv-card, .account-card, .detail-card {
+  background: var(--surface); border-radius: 16px; padding: 20px; margin: 12px 0;
+}
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 14px; }
+.kv .k { color: var(--muted); }
+.kv .v { font-weight: 600; text-align: right; }
+.kv .v.accent { color: var(--mustard); }
+.acct-num { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.acct-num strong { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+.qr-box {
+  background: var(--surface); border-radius: 16px; height: 260px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  margin: 12px 0;
+}
+.qr-placeholder { width: 180px; height: 180px; border-radius: 12px; background: #fff; }
+.contacts { display: flex; justify-content: space-between; margin: 8px 0 20px; }
+.contact-av {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; width: 64px;
+}
+.contact-av .bubble {
+  width: 56px; height: 56px; border-radius: 50%; background: #3A2E08; color: var(--mustard);
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+}
+.contact-av span { font-size: 12px; color: var(--muted); }
+.recipient {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--surface); border-radius: 16px; padding: 12px 16px; margin-bottom: 16px;
+}
+.amount-hero { text-align: center; padding: 16px 0; }
+.amount-hero .big { font-size: 40px; font-weight: 800; letter-spacing: -1px; }
+.amount-hero .sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+.key {
+  height: 56px; border: none; background: transparent; color: var(--text);
+  font-size: 24px; font-weight: 600; cursor: pointer; font-family: inherit; border-radius: 12px;
+}
+.pin-row { display: flex; justify-content: center; gap: 20px; padding: 24px 0; }
+.pin-dot {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid var(--muted); background: transparent;
+}
+.pin-dot.on { background: var(--mustard); border-color: var(--mustard); }
+.otp-row { display: flex; justify-content: space-between; gap: 8px; margin: 16px 0; }
+.otp-box {
+  flex: 1; height: 64px; border-radius: 12px; background: var(--surface);
+  border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 700;
+}
+.otp-box.focus { border-color: var(--mustard); border-width: 2px; }
+.selfie-view {
+  height: 280px; border-radius: 20px; background: var(--surface);
+  display: flex; align-items: center; justify-content: center; margin: 8px 0;
+}
+.selfie-guide {
+  width: 180px; height: 230px; border: 3px dashed var(--mustard); border-radius: 50%;
+}
+.group-label { font-size: 11px; letter-spacing: 0.6px; color: #6B7280; margin: 16px 0 4px; font-weight: 600; }
+.sheet-backdrop { display: none; position: absolute; inset: 0; background: rgba(0,0,0,.6); z-index: 50; }
+.sheet-backdrop.open { display: block; }
+.sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 51; background: var(--surface);
+  border-radius: 24px 24px 0 0; border-top: 1px solid var(--border); padding: 14px 24px 32px;
+  text-align: center; transform: translateY(105%); transition: transform .28s ease; visibility: hidden;
+}
+.sheet.open { transform: translateY(0); visibility: visible; }
+.sheet-handle { width: 40px; height: 4px; border-radius: 4px; background: #444; margin: 0 auto 20px; }
+.sheet-icon {
+  width: 64px; height: 64px; border-radius: 20px; background: var(--card);
+  border: 1px solid var(--border); margin: 0 auto 14px;
+  display: flex; align-items: center; justify-content: center; color: var(--mustard);
+}
+.sheet-title { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+.sheet-text { color: var(--muted); font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
+.toast {
+  position: absolute; left: 24px; right: 24px; bottom: 96px; z-index: 60;
+  background: var(--card); color: var(--text); text-align: center;
+  padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity .2s ease;
+}
+.toast.show { opacity: 1; }
+.check-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
+.badge {
+  font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 8px;
+}
+.badge.ok { background: var(--success-bg); color: var(--success); }
+.badge.pending { background: #3A2E08; color: var(--mustard); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 8px; }
+.grid-4 .action-item { width: auto; }
+
 </style>
 </head>
 <body>
@@ -225,35 +355,39 @@ body {
 <symbol id="i-arrows-left-right" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></symbol>
 <symbol id="i-arrows-left-right-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M42.34,85.66a8,8,0,0,1,0-11.32l32-32A8,8,0,0,1,88,48V72H208a8,8,0,0,1,0,16H88v24a8,8,0,0,1-13.66,5.66Zm171.32,84.68-32-32A8,8,0,0,0,168,144v24H48a8,8,0,0,0,0,16H168v24a8,8,0,0,0,13.66,5.66l32-32A8,8,0,0,0,213.66,170.34Z"/></symbol>
 <symbol id="i-lightning" viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></symbol>
-<symbol id="i-lightning-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z"/></symbol>
+<symbol id="i-credit-card" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,16V88H32V64Zm0,128H32V104H224v88Zm-16-24a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h32A8,8,0,0,1,208,168Zm-64,0a8,8,0,0,1-8,8H120a8,8,0,0,1,0-16h16A8,8,0,0,1,144,168Z"/></symbol>
+<symbol id="i-credit-card-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM136,176H120a8,8,0,0,1,0-16h16a8,8,0,0,1,0,16Zm64,0H168a8,8,0,0,1,0-16h32a8,8,0,0,1,0,16ZM32,88V64H224V88Z"/></symbol>
 <symbol id="i-device-mobile" viewBox="0 0 256 256" fill="currentColor"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/></symbol>
 <symbol id="i-scan" viewBox="0 0 256 256" fill="currentColor"><path d="M224,40V80a8,8,0,0,1-16,0V48H176a8,8,0,0,1,0-16h40A8,8,0,0,1,224,40ZM80,208H48V176a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H80a8,8,0,0,0,0-16Zm136-40a8,8,0,0,0-8,8v32H176a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V176A8,8,0,0,0,216,168ZM40,88a8,8,0,0,0,8-8V48H80a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V80A8,8,0,0,0,40,88ZM80,72h96a8,8,0,0,1,8,8v96a8,8,0,0,1-8,8H80a8,8,0,0,1-8-8V80A8,8,0,0,1,80,72Zm8,96h80V88H88Z"/></symbol>
-<symbol id="i-credit-card" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,16V88H32V64Zm0,128H32V104H224v88Zm-16-24a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h32A8,8,0,0,1,208,168Zm-64,0a8,8,0,0,1-8,8H120a8,8,0,0,1,0-16h16A8,8,0,0,1,144,168Z"/></symbol>
-<symbol id="i-piggy-bank" viewBox="0 0 256 256" fill="currentColor"><path d="M192,116a12,12,0,1,1-12-12A12,12,0,0,1,192,116ZM152,64H112a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm96,48v32a24,24,0,0,1-24,24h-2.36l-16.21,45.38A16,16,0,0,1,190.36,224H177.64a16,16,0,0,1-15.07-10.62L160.65,208h-57.3l-1.92,5.38A16,16,0,0,1,86.36,224H73.64a16,16,0,0,1-15.07-10.62L46,178.22a87.69,87.69,0,0,1-21.44-48.38A16,16,0,0,0,16,144a8,8,0,0,1-16,0,32,32,0,0,1,24.28-31A88.12,88.12,0,0,1,112,32H216a8,8,0,0,1,0,16H194.61a87.93,87.93,0,0,1,30.17,37c.43,1,.85,2,1.25,3A24,24,0,0,1,248,112Zm-16,0a8,8,0,0,0-8-8h-3.66a8,8,0,0,1-7.64-5.6A71.9,71.9,0,0,0,144,48H112A72,72,0,0,0,58.91,168.64a8,8,0,0,1,1.64,2.71L73.64,208H86.36l3.82-10.69A8,8,0,0,1,97.71,192h68.58a8,8,0,0,1,7.53,5.31L177.64,208h12.72l18.11-50.69A8,8,0,0,1,216,152h8a8,8,0,0,0,8-8Z"/></symbol>
-<symbol id="i-bank" viewBox="0 0 256 256" fill="currentColor"><path d="M24,104H48v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16H208V104h24a8,8,0,0,0,4.19-14.81l-104-64a8,8,0,0,0-8.38,0l-104,64A8,8,0,0,0,24,104Zm40,0H96v64H64Zm80,0v64H112V104Zm48,64H160V104h32ZM128,41.39,203.74,88H52.26ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
 <symbol id="i-dots-three" viewBox="0 0 256 256" fill="currentColor"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z"/></symbol>
 <symbol id="i-user-circle" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></symbol>
 <symbol id="i-user-circle-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M172,120a44,44,0,1,1-44-44A44.05,44.05,0,0,1,172,120Zm60,8A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.09,88.09,0,0,0-91.47-87.93C77.43,41.89,39.87,81.12,40,128.25a87.65,87.65,0,0,0,22.24,58.16A79.71,79.71,0,0,1,84,165.1a4,4,0,0,1,4.83.32,59.83,59.83,0,0,0,78.28,0,4,4,0,0,1,4.83-.32,79.71,79.71,0,0,1,21.79,21.31A87.62,87.62,0,0,0,216,128Z"/></symbol>
+<symbol id="i-user" viewBox="0 0 256 256" fill="currentColor"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></symbol>
 <symbol id="i-caret-left" viewBox="0 0 256 256" fill="currentColor"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></symbol>
 <symbol id="i-caret-right" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></symbol>
 <symbol id="i-check" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
-<symbol id="i-plus" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+<symbol id="i-x" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 256 256" fill="currentColor"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></symbol>
+<symbol id="i-eye-slash" viewBox="0 0 256 256" fill="currentColor"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 256 256" fill="currentColor"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 256 256" fill="currentColor"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 256 256" fill="currentColor"><path d="M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z"/></symbol>
+<symbol id="i-lock-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol>
+<symbol id="i-snowflake" viewBox="0 0 256 256" fill="currentColor"><path d="M223.77,150.09a8,8,0,0,1-5.86,9.68l-24.64,6,6.46,24.11a8,8,0,0,1-5.66,9.8A8.25,8.25,0,0,1,192,200a8,8,0,0,1-7.72-5.93l-7.72-28.8L136,141.86v46.83l21.66,21.65a8,8,0,0,1-11.32,11.32L128,203.31l-18.34,18.35a8,8,0,0,1-11.32-11.32L120,188.69V141.86L79.45,165.27l-7.72,28.8A8,8,0,0,1,64,200a8.25,8.25,0,0,1-2.08-.27,8,8,0,0,1-5.66-9.8l6.46-24.11-24.64-6a8,8,0,0,1,3.82-15.54l29.45,7.23L112,128,71.36,104.54l-29.45,7.23A7.85,7.85,0,0,1,40,112a8,8,0,0,1-1.91-15.77l24.64-6L56.27,66.07a8,8,0,0,1,15.46-4.14l7.72,28.8L120,114.14V67.31L98.34,45.66a8,8,0,0,1,11.32-11.32L128,52.69l18.34-18.35a8,8,0,0,1,11.32,11.32L136,67.31v46.83l40.55-23.41,7.72-28.8a8,8,0,0,1,15.46,4.14l-6.46,24.11,24.64,6A8,8,0,0,1,216,112a7.85,7.85,0,0,1-1.91-.23l-29.45-7.23L144,128l40.64,23.46,29.45-7.23A8,8,0,0,1,223.77,150.09Z"/></symbol>
+<symbol id="i-shield-check" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol>
+<symbol id="i-lifebuoy" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm39.1,131.79a47.84,47.84,0,0,0,0-55.58l28.5-28.49a87.83,87.83,0,0,1,0,112.56ZM96,128a32,32,0,1,1,32,32A32,32,0,0,1,96,128Zm88.28-67.6L155.79,88.9a47.84,47.84,0,0,0-55.58,0L71.72,60.4a87.83,87.83,0,0,1,112.56,0ZM60.4,71.72l28.5,28.49a47.84,47.84,0,0,0,0,55.58L60.4,184.28a87.83,87.83,0,0,1,0-112.56ZM71.72,195.6l28.49-28.5a47.84,47.84,0,0,0,55.58,0l28.49,28.5a87.83,87.83,0,0,1-112.56,0Z"/></symbol>
+<symbol id="i-cell-signal-high" viewBox="0 0 256 256" fill="currentColor"><path d="M168,72V200a8,8,0,0,1-16,0V72a8,8,0,0,1,16,0Zm-48,32a8,8,0,0,0-8,8v88a8,8,0,0,0,16,0V112A8,8,0,0,0,120,104ZM80,144a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V152A8,8,0,0,0,80,144ZM40,184a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-8A8,8,0,0,0,40,184Z"/></symbol>
 <symbol id="i-globe-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm87.62,96H175.79C174,83.49,159.94,57.67,148.41,42.4A88.19,88.19,0,0,1,215.63,120ZM96.23,136h63.54c-2.31,41.61-22.23,67.11-31.77,77C118.45,203.1,98.54,177.6,96.23,136Zm0-16C98.54,78.39,118.46,52.89,128,43c9.55,9.93,29.46,35.43,31.77,77Zm11.36-77.6C96.06,57.67,82,83.49,80.21,120H40.37A88.19,88.19,0,0,1,107.59,42.4ZM40.37,136H80.21c1.82,36.51,15.85,62.33,27.38,77.6A88.19,88.19,0,0,1,40.37,136Zm108,77.6c11.53-15.27,25.56-41.09,27.38-77.6h39.84A88.19,88.19,0,0,1,148.41,213.6Z"/></symbol>
 <symbol id="i-television-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M216,64H147.31l34.35-34.34a8,8,0,1,0-11.32-11.32L128,60.69,85.66,18.34A8,8,0,0,0,74.34,29.66L108.69,64H40A16,16,0,0,0,24,80V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,136H40V80H216V200Z"/></symbol>
+<symbol id="i-bus" viewBox="0 0 256 256" fill="currentColor"><path d="M184,32H72A32,32,0,0,0,40,64V208a16,16,0,0,0,16,16H80a16,16,0,0,0,16-16V192h64v16a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V64A32,32,0,0,0,184,32ZM56,176V120H200v56Zm0-96H200v24H56ZM72,48H184a16,16,0,0,1,16,16H56A16,16,0,0,1,72,48Zm8,160H56V192H80Zm96,0V192h24v16Zm-72-60a12,12,0,1,1-12-12A12,12,0,0,1,104,148Zm72,0a12,12,0,1,1-12-12A12,12,0,0,1,176,148Zm72-68v24a8,8,0,0,1-16,0V80a8,8,0,0,1,16,0ZM24,80v24a8,8,0,0,1-16,0V80a8,8,0,0,1,16,0Z"/></symbol>
 <symbol id="i-graduation-cap" viewBox="0 0 256 256" fill="currentColor"><path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z"/></symbol>
-<symbol id="i-drop" viewBox="0 0 256 256" fill="currentColor"><path d="M174,47.75a254.19,254.19,0,0,0-41.45-38.3,8,8,0,0,0-9.18,0A254.19,254.19,0,0,0,82,47.75C54.51,79.32,40,112.6,40,144a88,88,0,0,0,176,0C216,112.6,201.49,79.32,174,47.75ZM128,216a72.08,72.08,0,0,1-72-72c0-57.23,55.47-105,72-118,16.53,13,72,60.75,72,118A72.08,72.08,0,0,1,128,216Zm55.89-62.66a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68Z"/></symbol>
-<symbol id="i-first-aid" viewBox="0 0 256 256" fill="currentColor"><path d="M216,88H168V40a16,16,0,0,0-16-16H104A16,16,0,0,0,88,40V88H40a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16H88v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V168h48a16,16,0,0,0,16-16V104A16,16,0,0,0,216,88Zm0,64H160a8,8,0,0,0-8,8v56H104V160a8,8,0,0,0-8-8H40V104H96a8,8,0,0,0,8-8V40h48V96a8,8,0,0,0,8,8h56Z"/></symbol>
+<symbol id="i-piggy-bank" viewBox="0 0 256 256" fill="currentColor"><path d="M192,116a12,12,0,1,1-12-12A12,12,0,0,1,192,116ZM152,64H112a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm96,48v32a24,24,0,0,1-24,24h-2.36l-16.21,45.38A16,16,0,0,1,190.36,224H177.64a16,16,0,0,1-15.07-10.62L160.65,208h-57.3l-1.92,5.38A16,16,0,0,1,86.36,224H73.64a16,16,0,0,1-15.07-10.62L46,178.22a87.69,87.69,0,0,1-21.44-48.38A16,16,0,0,0,16,144a8,8,0,0,1-16,0,32,32,0,0,1,24.28-31A88.12,88.12,0,0,1,112,32H216a8,8,0,0,1,0,16H194.61a87.93,87.93,0,0,1,30.17,37c.43,1,.85,2,1.25,3A24,24,0,0,1,248,112Zm-16,0a8,8,0,0,0-8-8h-3.66a8,8,0,0,1-7.64-5.6A71.9,71.9,0,0,0,144,48H112A72,72,0,0,0,58.91,168.64a8,8,0,0,1,1.64,2.71L73.64,208H86.36l3.82-10.69A8,8,0,0,1,97.71,192h68.58a8,8,0,0,1,7.53,5.31L177.64,208h12.72l18.11-50.69A8,8,0,0,1,216,152h8a8,8,0,0,0,8-8Z"/></symbol>
+<symbol id="i-bank" viewBox="0 0 256 256" fill="currentColor"><path d="M24,104H48v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16H208V104h24a8,8,0,0,0,4.19-14.81l-104-64a8,8,0,0,0-8.38,0l-104,64A8,8,0,0,0,24,104Zm40,0H96v64H64Zm80,0v64H112V104Zm48,64H160V104h32ZM128,41.39,203.74,88H52.26ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208Z"/></symbol>
+<symbol id="i-warning-circle" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol>
+<symbol id="i-scan-smiley" viewBox="0 0 256 256" fill="currentColor"><path d="M224,40V76a8,8,0,0,1-16,0V48H180a8,8,0,0,1,0-16h36A8,8,0,0,1,224,40Zm-8,132a8,8,0,0,0-8,8v28H180a8,8,0,0,0,0,16h36a8,8,0,0,0,8-8V180A8,8,0,0,0,216,172ZM76,208H48V180a8,8,0,0,0-16,0v36a8,8,0,0,0,8,8H76a8,8,0,0,0,0-16ZM40,84a8,8,0,0,0,8-8V48H76a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V76A8,8,0,0,0,40,84Zm88,116a72,72,0,1,1,72-72A72.08,72.08,0,0,1,128,200Zm56-72a56,56,0,1,0-56,56A56.06,56.06,0,0,0,184,128Zm-68-12a12,12,0,1,0-12,12A12,12,0,0,0,116,116Zm36-12a12,12,0,1,0,12,12A12,12,0,0,0,152,104Zm-5.29,42c-3.81,3.37-12,6-18.71,6s-14.9-2.63-18.71-6a8,8,0,1,0-10.58,12c7.83,6.91,20.35,10,29.29,10s21.46-3.09,29.29-10a8,8,0,1,0-10.58-12Z"/></symbol>
+<symbol id="i-export" viewBox="0 0 256 256" fill="currentColor"><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></symbol>
 <symbol id="i-magnifying-glass" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
-<symbol id="i-magnifying-glass-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M168,112a56,56,0,1,1-56-56A56,56,0,0,1,168,112Zm61.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88,88,0,1,1,11.32-11.31l50.06,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z"/></symbol>
-<symbol id="i-download-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol>
-<symbol id="i-download-simple-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40A8,8,0,0,0,168,96H136V32a8,8,0,0,0-16,0V96H88a8,8,0,0,0-5.66,13.66Z"/></symbol>
-<symbol id="i-play-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol>
-<symbol id="i-film-strip" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,88h80v80H40Zm96-16V56h32V72Zm-16,0H88V56h32Zm0,112v16H88V184Zm16,0h32v16H136Zm0-16V88h80v80Zm80-96H184V56h32ZM72,56V72H40V56ZM40,184H72v16H40Zm176,16H184V184h32v16Z"/></symbol>
-<symbol id="i-credit-card-fill" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM136,176H120a8,8,0,0,1,0-16h16a8,8,0,0,1,0,16Zm64,0H168a8,8,0,0,1,0-16h32a8,8,0,0,1,0,16ZM32,88V64H224V88Z"/></symbol>
-<symbol id="i-snowflake" viewBox="0 0 256 256" fill="currentColor"><path d="M223.77,150.09a8,8,0,0,1-5.86,9.68l-24.64,6,6.46,24.11a8,8,0,0,1-5.66,9.8A8.25,8.25,0,0,1,192,200a8,8,0,0,1-7.72-5.93l-7.72-28.8L136,141.86v46.83l21.66,21.65a8,8,0,0,1-11.32,11.32L128,203.31l-18.34,18.35a8,8,0,0,1-11.32-11.32L120,188.69V141.86L79.45,165.27l-7.72,28.8A8,8,0,0,1,64,200a8.25,8.25,0,0,1-2.08-.27,8,8,0,0,1-5.66-9.8l6.46-24.11-24.64-6a8,8,0,0,1,3.82-15.54l29.45,7.23L112,128,71.36,104.54l-29.45,7.23A7.85,7.85,0,0,1,40,112a8,8,0,0,1-1.91-15.77l24.64-6L56.27,66.07a8,8,0,0,1,15.46-4.14l7.72,28.8L120,114.14V67.31L98.34,45.66a8,8,0,0,1,11.32-11.32L128,52.69l18.34-18.35a8,8,0,0,1,11.32,11.32L136,67.31v46.83l40.55-23.41,7.72-28.8a8,8,0,0,1,15.46,4.14l-6.46,24.11,24.64,6A8,8,0,0,1,216,112a7.85,7.85,0,0,1-1.91-.23l-29.45-7.23L144,128l40.64,23.46,29.45-7.23A8,8,0,0,1,223.77,150.09Z"/></symbol>
-<symbol id="i-eye" viewBox="0 0 256 256" fill="currentColor"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></symbol>
-<symbol id="i-lock-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol>
-<symbol id="i-gauge" viewBox="0 0 256 256" fill="currentColor"><path d="M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z"/></symbol>
 <symbol id="status-signal" viewBox="0 0 18 12"><path d="M1,8H2A1,1 0 0 1 3,9V11A1,1 0 0 1 2,12H1A1,1 0 0 1 0,11V9A1,1 0 0 1 1,8Z" fill="currentColor" fill-opacity="1"/><path d="M6,5.5H7A1,1 0 0 1 8,6.5V11.0A1,1 0 0 1 7,12.0H6A1,1 0 0 1 5,11.0V6.5A1,1 0 0 1 6,5.5Z" fill="currentColor" fill-opacity="1"/><path d="M11,3H12A1,1 0 0 1 13,4V11A1,1 0 0 1 12,12H11A1,1 0 0 1 10,11V4A1,1 0 0 1 11,3Z" fill="currentColor" fill-opacity="1"/><path d="M16,0H17A1,1 0 0 1 18,1V11A1,1 0 0 1 17,12H16A1,1 0 0 1 15,11V1A1,1 0 0 1 16,0Z" fill="currentColor" fill-opacity="1"/></symbol>
 <symbol id="status-wifi" viewBox="0 0 17 12"><path d="M8.5,12.2L10.9,9.8A3.4,3.4 0 0 0 6.1,9.8Z" fill="currentColor" fill-opacity="1"/><path d="M13.94,6.76A7.7,7.7 0 0 0 3.06,6.76L4.68,8.38A5.4,5.4 0 0 1 12.32,8.38Z" fill="currentColor" fill-opacity="1"/><path d="M16.99,3.71A12,12 0 0 0 0.01,3.71L1.64,5.34A9.7,9.7 0 0 1 15.36,5.34Z" fill="currentColor" fill-opacity="1"/></symbol>
 <symbol id="status-battery" viewBox="0 0 27 13"><path d="M4,0H20A4,4 0 0 1 24,4V9A4,4 0 0 1 20,13H4A4,4 0 0 1 0,9V4A4,4 0 0 1 4,0ZM4,1H20A3,3 0 0 1 23,4V9A3,3 0 0 1 20,12H4A3,3 0 0 1 1,9V4A3,3 0 0 1 4,1Z" fill="currentColor" fill-opacity="0.35" fill-rule="evenodd"/><path d="M4.5,2.5H19.5A2,2 0 0 1 21.5,4.5V8.5A2,2 0 0 1 19.5,10.5H4.5A2,2 0 0 1 2.5,8.5V4.5A2,2 0 0 1 4.5,2.5Z" fill="currentColor" fill-opacity="1"/><path d="M25,4.5h0.3a1.2,1.2 0 0 1 1.2,1.2v1.6a1.2,1.2 0 0 1 -1.2,1.2h-0.3Z" fill="currentColor" fill-opacity="0.4"/></symbol>
@@ -261,100 +395,370 @@ body {
 <div class="phone">
   <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><svg width="18" height="12"><use href="#status-signal"></use></svg><svg width="17" height="12"><use href="#status-wifi"></use></svg><svg width="27" height="13"><use href="#status-battery"></use></svg></span></div>
 
-  <!-- Onboarding -->
+  <!-- Welcome -->
   <div class="screen active" id="onboarding">
-    <div style="padding:60px 24px; text-align:center;">
-      <div style="width:80px;height:80px;border-radius:24px;background:var(--mustard);color:#111;margin:0 auto 32px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;">M</div>
-      <div style="font-size:28px;font-weight:800;margin-bottom:12px;">Welcome to MustardPay</div>
-      <div style="color:var(--muted);font-size:15px;line-height:1.5;margin-bottom:48px;">Send money, pay bills, and manage your wallet — all in one place.</div>
-      <button class="btn-primary" onclick="go('signup')">Get Started</button>
-      <button class="btn-primary" style="background:transparent;color:white;border:1px solid var(--border);margin-top:12px;" onclick="go('home')">I already have an account</button>
+    <div class="screen-body" style="display:flex;flex-direction:column;padding-top:72px;">
+      <div class="logo-mark">M</div>
+      <div class="display">Money moves, made simple</div>
+      <div class="muted">Send money, pay bills and buy airtime in seconds — with bank-grade security on every transaction.</div>
+      <div class="alert info"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-warning-circle"></use></svg> Takes about 3 minutes. Have your BVN or NIN ready.</div>
+      <div class="btn-stack">
+        <button class="btn-primary" onclick="go('signup-phone')">Create account</button>
+        <button class="btn-secondary" onclick="go('unlock')">I already have an account</button>
+      </div>
     </div>
   </div>
 
-  <!-- Sign up -->
-  <div class="screen" id="signup">
-    <div class="header"><button class="back" onclick="go('onboarding')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="logo">Create Account</div><div></div></div>
-    <div style="padding:20px;">
-      <input class="input" placeholder="Full name">
-      <input class="input" placeholder="Phone number">
-      <input class="input" placeholder="Email">
-      <input class="input" type="password" placeholder="Create PIN">
-      <button class="btn-primary" onclick="go('home')">Create Account</button>
+  <!-- Sign up: phone -->
+  <div class="screen" id="signup-phone">
+    <div class="topbar"><button class="icon-btn" type="button" onclick="go('onboarding')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="page-title"></div><div class="topbar-end"></div></div>
+    <div class="screen-body" style="display:flex;flex-direction:column;">
+      <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
+      <div class="display" style="font-size:24px;">What’s your phone number?</div>
+      <div class="muted" style="margin-bottom:20px;">We’ll text you a 6-digit code to confirm it’s you.</div>
+      <div class="field"><label>Phone number</label><input class="input" value="+234  803 000 0000"><div class="help">Nigerian numbers only for now</div></div>
+      <div class="muted" style="font-size:12px;margin-top:auto;">By continuing you agree to the Terms and Privacy Policy.</div>
+      <div class="btn-stack"><button class="btn-primary" onclick="go('signup-otp')">Send code</button></div>
     </div>
   </div>
 
+  <!-- OTP -->
+  <div class="screen" id="signup-otp">
+    <div class="topbar"><button class="icon-btn" type="button" onclick="go('signup-phone')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="page-title"></div><div class="topbar-end"></div></div>
+    <div class="screen-body" style="display:flex;flex-direction:column;">
+      <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
+      <div class="display" style="font-size:24px;">Enter the code</div>
+      <div class="muted">Sent to +234 803 000 0000. Code expires in 05:00.</div>
+      <div class="otp-row">
+        <div class="otp-box">4</div><div class="otp-box">8</div><div class="otp-box">1</div>
+        <div class="otp-box">9</div><div class="otp-box focus"></div><div class="otp-box"></div>
+      </div>
+      <div class="muted" style="font-size:13px;">Didn’t get it? <span style="color:var(--muted);font-weight:600;">Resend in 0:42</span></div>
+      <div class="btn-stack"><button class="btn-primary" onclick="go('signup-details')">Continue</button></div>
+    </div>
+  </div>
+
+  <!-- Personal details -->
+  <div class="screen" id="signup-details">
+    <div class="topbar"><button class="icon-btn" type="button" onclick="go('signup-otp')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="page-title"></div><div class="topbar-end"></div></div>
+    <div class="screen-body" style="display:flex;flex-direction:column;">
+      <div class="steps"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+      <div class="display" style="font-size:24px;">Tell us about you</div>
+      <div class="field"><label>Legal first name</label><input class="input" value="Loveday"></div>
+      <div class="field"><label>Legal last name</label><input class="input" value="Akunna"></div>
+      <div class="field"><label>Date of birth</label><input class="input" value="12 / 04 / 1994"><div class="help">Must match your BVN record</div></div>
+      <div class="field"><label>Email (for receipts)</label><input class="input" value="loveday@example.com"></div>
+      <div class="btn-stack"><button class="btn-primary" onclick="go('signup-bvn')">Continue</button></div>
+    </div>
+  </div>
+
+  <!-- BVN -->
+  <div class="screen" id="signup-bvn">
+    <div class="topbar"><button class="icon-btn" type="button" onclick="go('signup-details')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="page-title"></div><div class="topbar-end"></div></div>
+    <div class="screen-body" style="display:flex;flex-direction:column;">
+      <div class="steps"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+      <div class="display" style="font-size:24px;">Verify your identity</div>
+      <div class="muted" style="margin-bottom:16px;">Required by KYC rules to unlock higher daily transfer limits.</div>
+      <div class="chip-row"><button class="chip on" type="button">BVN</button><button class="chip" type="button">NIN</button></div>
+      <div class="field"><label>Bank Verification Number</label><input class="input" value="22345678901"></div>
+      <div class="alert info"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-warning-circle"></use></svg> We only use your BVN to confirm your name and date of birth. We never see your bank balance.</div>
+      <div class="btn-stack"><button class="btn-primary" onclick="go('signup-selfie')">Verify BVN</button></div>
+    </div>
+  </div>
+
+  <!-- Selfie -->
+  <div class="screen" id="signup-selfie">
+    <div class="topbar"><button class="icon-btn" type="button" onclick="go('signup-bvn')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="page-title"></div><div class="topbar-end"></div></div>
+    <div class="screen-body" style="display:flex;flex-direction:column;">
+      <div class="steps"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+      <div class="display" style="font-size:24px;">Take a quick selfie</div>
+      <div class="muted">We match it to your BVN photo. Remove glasses and find good light.</div>
+      <div class="selfie-view"><div class="selfie-guide"></div></div>
+      <div class="alert success"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-check"></use></svg> Face detected — hold still</div>
+      <div class="btn-stack">
+        <button class="btn-primary" onclick="go('signup-review')">Take selfie</button>
+        <button class="btn-secondary" onclick="go('signup-review')">Having trouble? Upload ID instead</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KYC review -->
+  <div class="screen" id="signup-review">
+    <div class="screen-body center" style="padding-top:48px;">
+      <div class="hero-icon"><svg class="icon" width="48" height="48" aria-hidden="true"><use href="#i-shield-check"></use></svg></div>
+      <div class="display" style="font-size:24px;">We’re checking your details</div>
+      <div class="muted" style="margin-bottom:20px;">Usually under 2 minutes. You can explore the app meanwhile — transfers unlock once verified.</div>
+      <div class="detail-card" style="width:100%;text-align:left;">
+        <div class="check-row"><span>Phone number</span><span class="badge ok">Successful</span></div>
+        <div class="check-row"><span>BVN match</span><span class="badge ok">Successful</span></div>
+        <div class="check-row"><span>Selfie match</span><span class="badge pending">Pending</span></div>
+      </div>
+      <div class="btn-stack"><button class="btn-primary" onclick="go('signup-pin')">Continue to set PIN</button></div>
+    </div>
+  </div>
+
+  <!-- Create PIN -->
+  <div class="screen" id="signup-pin">
+    <div class="topbar"><button class="icon-btn" type="button" onclick="go('signup-review')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="page-title"></div><div class="topbar-end"></div></div>
+    <div class="screen-body" style="display:flex;flex-direction:column;text-align:center;">
+      <div class="display" style="font-size:24px;">Create a 4-digit PIN</div>
+      <div class="muted">You’ll use it to approve every transfer. Avoid 1234 or your birth year.</div>
+      <div class="pin-row" id="createPinDots"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>
+      <div class="keypad" id="createPinKeys"></div>
+      <div class="btn-stack"><button class="btn-primary" onclick="go('signup-face')">Continue</button></div>
+    </div>
+  </div>
+
+  <!-- Face ID -->
+  <div class="screen" id="signup-face">
+    <div class="screen-body center" style="padding-top:48px;">
+      <div class="hero-icon"><svg class="icon" width="48" height="48" aria-hidden="true"><use href="#i-scan-smiley"></use></svg></div>
+      <div class="display" style="font-size:24px;">Unlock with Face ID</div>
+      <div class="muted">Sign in and approve payments up to ₦20,000 with a glance. Larger amounts still need your PIN.</div>
+      <div class="btn-stack">
+        <button class="btn-primary" onclick="go('signup-ready')">Enable Face ID</button>
+        <button class="btn-secondary" onclick="go('signup-ready')">Not now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account ready -->
+  <div class="screen" id="signup-ready">
+    <div class="screen-body center" style="padding-top:64px;">
+      <div class="hero-icon ok"><svg class="icon" width="48" height="48" aria-hidden="true"><use href="#i-check"></use></svg></div>
+      <div class="display" style="font-size:24px;">You’re all set, Loveday</div>
+      <div class="muted">Your MustardPay account number is 012 345 6789. Fund it by bank transfer or card to start sending.</div>
+      <div class="btn-stack">
+        <button class="btn-primary" onclick="goHome()">Go to home</button>
+        <button class="btn-secondary" onclick="copyAccount()">Copy account number</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unlock -->
+  <div class="screen" id="unlock">
+    <div class="topbar"><button class="icon-btn" type="button" onclick="go('onboarding')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="page-title"></div><div class="topbar-end"></div></div>
+    <div class="screen-body" style="display:flex;flex-direction:column;text-align:center;">
+      <div class="display" style="font-size:24px;">Welcome back, Loveday</div>
+      <div class="muted">Enter your PIN to unlock</div>
+      <div class="pin-row" id="unlockPinDots"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>
+      <button type="button" class="see-all" style="background:none;border:none;margin:0 auto;" onclick="openSoon('forgotpin')">Forgot PIN?</button>
+      <div class="keypad" id="unlockKeys"></div>
+      <div class="btn-stack"><button class="btn-primary" onclick="goHome()">Unlock</button></div>
+    </div>
+  </div>
 
   <!-- Home -->
   <div class="screen" id="home">
-    <div class="header">
-      <div class="logo">MustardPay</div>
-      <button type="button" class="header-icon-btn" onclick="go('profile')" aria-label="Profile"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg></button>
+    <div class="home-header">
+      <button class="home-avatar" type="button" onclick="go('profile')" aria-label="Profile">LA</button>
+      <div class="home-greet">
+        <div class="hello" id="homeHello">Good evening,</div>
+        <div class="name">Loveday</div>
+      </div>
+      <div class="home-actions">
+        <button class="icon-btn" type="button" onclick="openSoon('scan')" aria-label="Scan to pay"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-scan"></use></svg></button>
+        <button class="icon-btn" type="button" onclick="go('notifications')" aria-label="Notifications"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-bell"></use></svg></button>
+      </div>
     </div>
     <div class="balance-card">
-      <div class="balance-label">Wallet Balance</div>
-      <div class="balance-amount">₦124,580</div>
+      <div class="balance-head">
+        <div class="balance-label">Wallet balance</div>
+        <button class="eye-btn" type="button" id="eyeBtn" onclick="toggleBalance()" aria-label="Hide balance"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-eye"></use></svg></button>
+      </div>
+      <div class="balance-amount" id="balanceAmount">₦124,580.00</div>
+      <div class="balance-account">MustardPay account · 012 345 6789</div>
       <div class="balance-actions">
-        <button class="bal-btn" onclick="go('addmoney')"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-plus"></use></svg> Add money</button>
-        <button class="bal-btn" onclick="go('transfer')">Transfer</button>
+        <button class="bal-btn add" onclick="openSoon('addmoney')"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-plus"></use></svg> Add money</button>
+        <button class="bal-btn send" onclick="go('send')">Send</button>
       </div>
     </div>
-    <div class="section">
-      <div class="section-title">Quick Actions</div>
-      <div class="grid">
-        <div class="action-item" onclick="go('transfer')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></div><div class="action-label">Transfer</div></div>
+    <div class="screen-body tab-pad" style="padding-top:0;">
+      <div class="qa-row">
+        <div class="action-item" onclick="go('send')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></div><div class="action-label">Send</div></div>
+        <div class="action-item" onclick="go('receive')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrow-down-left"></use></svg></div><div class="action-label">Receive</div></div>
         <div class="action-item" onclick="go('bills')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-lightning"></use></svg></div><div class="action-label">Bills</div></div>
         <div class="action-item" onclick="go('airtime')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-device-mobile"></use></svg></div><div class="action-label">Airtime</div></div>
-        <div class="action-item" onclick="go('scan')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-scan"></use></svg></div><div class="action-label">Scan</div></div>
-        <div class="action-item" onclick="go('cards')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-credit-card"></use></svg></div><div class="action-label">Cards</div></div>
-        <div class="action-item" onclick="go('savings')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-piggy-bank"></use></svg></div><div class="action-label">Savings</div></div>
-        <div class="action-item" onclick="go('loans')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-bank"></use></svg></div><div class="action-label">Loans</div></div>
-        <div class="action-item" onclick="go('more')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-dots-three"></use></svg></div><div class="action-label">More</div></div>
       </div>
-    </div>
-    <div class="section">
-      <div class="section-title">Recent</div>
-      <div class="tx-item">
-        <div class="tx-left"><div class="tx-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></div><div><div class="tx-name">To Ada Okafor</div><div class="tx-date">Today • 2:14 PM</div></div></div>
-        <div class="tx-amount debit">- ₦5,000</div>
+      <div class="section-head">
+        <div class="section-title">Recent transactions</div>
+        <button class="see-all" type="button" onclick="go('transactions')">See all</button>
       </div>
       <div class="tx-item">
-        <div class="tx-left"><div class="tx-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-lightning"></use></svg></div><div><div class="tx-name">PHCN Electricity</div><div class="tx-date">Yesterday</div></div></div>
-        <div class="tx-amount debit">- ₦12,400</div>
+        <div class="tx-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></div>
+        <div class="tx-meta"><div class="tx-name">To Ada Okafor</div><div class="tx-date">Today · 2:14 PM</div></div>
+        <div class="tx-amount">−₦5,000</div>
       </div>
       <div class="tx-item">
-        <div class="tx-left"><div class="tx-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow-down-left"></use></svg></div><div><div class="tx-name">From Chidi Eze</div><div class="tx-date">2 days ago</div></div></div>
-        <div class="tx-amount credit">+ ₦25,000</div>
+        <div class="tx-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-lightning"></use></svg></div>
+        <div class="tx-meta"><div class="tx-name">Electricity — prepaid</div><div class="tx-date">Yesterday · Token 4521…</div></div>
+        <div class="tx-amount">−₦12,400</div>
+      </div>
+      <div class="tx-item">
+        <div class="tx-icon credit"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow-down-left"></use></svg></div>
+        <div class="tx-meta"><div class="tx-name">From Chidi Eze</div><div class="tx-date">2 days ago</div></div>
+        <div class="tx-amount credit">+₦25,000</div>
       </div>
     </div>
     <div class="bottom-nav">
       <div class="nav-item active" onclick="go('home')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house-fill"></use></svg></div>Home</div>
-      <div class="nav-item" onclick="go('transfer')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right"></use></svg></div>Payments</div>
+      <div class="nav-item" onclick="go('transactions')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right"></use></svg></div>Payments</div>
       <div class="nav-item" onclick="go('cards')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-credit-card"></use></svg></div>Cards</div>
       <div class="nav-item" onclick="go('profile')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg></div>Profile</div>
     </div>
   </div>
 
-  <!-- Transfer -->
-  <div class="screen" id="transfer">
-    <div class="header"><button class="back" onclick="go('home')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="logo">Transfer</div><div></div></div>
-    <div style="padding:20px;">
-      <div class="section-title">Send Money</div>
-      <input class="input" placeholder="Account or phone number">
-      <div class="contact" onclick="document.getElementById('amt').value='5000'">
-        <div class="contact-avatar">A</div>
-        <div><div style="font-weight:600;">Ada Okafor</div><div style="font-size:12px;color:var(--muted);">GTBank • 0123456789</div></div>
+  <!-- Send: choose recipient -->
+  <div class="screen" id="send">
+    <div class="topbar"><button class="icon-btn" type="button" onclick="back()" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="page-title">Send money</div><div class="topbar-end"></div></div>
+    <div class="screen-body" style="display:flex;flex-direction:column;">
+      <input class="search" placeholder="Search name, phone or account no." style="margin-bottom:16px;">
+      <div class="section-head"><div class="section-title">Recent</div><button class="see-all" type="button" onclick="openSoon('editcontacts')">Edit</button></div>
+      <div class="contacts">
+        <div class="contact-av" onclick="pickRecipient('Ada Ngozi Okafor','Lagoon Bank','0123456789','AO')"><div class="bubble">AO</div><span>Ada</span></div>
+        <div class="contact-av" onclick="pickRecipient('Chidi Eze','Access Bank','0987654321','CE')"><div class="bubble">CE</div><span>Chidi</span></div>
+        <div class="contact-av" onclick="pickRecipient('Kemi Bello','GTBank','0112233445','KB')"><div class="bubble">KB</div><span>Kemi</span></div>
+        <div class="contact-av" onclick="pickRecipient('Tunde Balogun','Zenith Bank','2001234567','TB')"><div class="bubble">TB</div><span>Tunde</span></div>
+        <div class="contact-av" onclick="document.getElementById('acctInput').focus()"><div class="bubble">+</div><span>New</span></div>
       </div>
-      <div class="contact" onclick="document.getElementById('amt').value='10000'">
-        <div class="contact-avatar">C</div>
-        <div><div style="font-weight:600;">Chidi Eze</div><div style="font-size:12px;color:var(--muted);">Access • 0987654321</div></div>
+      <div class="section-title" style="margin-bottom:12px;">Send to a bank account</div>
+      <div class="field"><label>Account number</label><input class="input" id="acctInput" value="0123456789" oninput="onAcctInput()"></div>
+      <div class="alert success" id="nameLookup"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-check"></use></svg> ADA NGOZI OKAFOR · Lagoon Bank (verified)</div>
+      <div class="btn-stack"><button class="btn-primary" onclick="go('send-amount')">Continue</button></div>
+    </div>
+  </div>
+
+  <!-- Send amount -->
+  <div class="screen" id="send-amount">
+    <div class="topbar"><button class="icon-btn" type="button" onclick="go('send')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="page-title">Amount</div><div class="topbar-end"></div></div>
+    <div class="screen-body" style="display:flex;flex-direction:column;">
+      <div class="recipient">
+        <div class="bubble home-avatar" id="amtAv">AO</div>
+        <div><div class="tx-name" id="amtName">Ada Ngozi Okafor</div><div class="tx-date" id="amtBank">Lagoon Bank · 0123456789</div></div>
       </div>
-      <input class="input" id="amt" placeholder="Amount (₦)" style="margin-top:20px;">
-      <button class="btn-primary" onclick="go('success')">Send</button>
+      <div class="amount-hero">
+        <div class="big" id="sendAmount">₦5,000</div>
+        <div class="sub">Balance ₦124,580.00 · Fee ₦10</div>
+      </div>
+      <div class="chip-row" style="justify-content:center;" id="amtChips">
+        <button class="chip" type="button" onclick="setAmount(1000)">₦1,000</button>
+        <button class="chip" type="button" onclick="setAmount(2000)">₦2,000</button>
+        <button class="chip on" type="button" onclick="setAmount(5000)">₦5,000</button>
+        <button class="chip" type="button" onclick="setAmount(10000)">₦10,000</button>
+      </div>
+      <input class="input" id="sendNote" placeholder="Add a note (optional) — e.g. Rent share" value="Rent share">
+      <div class="keypad" id="amtKeys"></div>
+      <div class="btn-stack"><button class="btn-primary" onclick="go('send-review')">Review transfer</button></div>
+    </div>
+  </div>
+
+  <!-- Review -->
+  <div class="screen" id="send-review">
+    <div class="topbar"><button class="icon-btn" type="button" onclick="go('send-amount')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="page-title">Review</div><div class="topbar-end"></div></div>
+    <div class="screen-body" style="display:flex;flex-direction:column;">
+      <div class="amount-hero">
+        <div class="sub">You’re sending</div>
+        <div class="big" id="reviewAmount">₦5,000.00</div>
+      </div>
+      <div class="detail-card">
+        <div class="kv"><span class="k">To</span><span class="v" id="revName">Ada Ngozi Okafor</span></div>
+        <div class="kv"><span class="k">Bank</span><span class="v" id="revBank">Lagoon Bank</span></div>
+        <div class="kv"><span class="k">Account</span><span class="v" id="revAcct">0123456789</span></div>
+        <div class="kv"><span class="k">Fee</span><span class="v">₦10.00</span></div>
+        <div class="kv"><span class="k">Note</span><span class="v" id="revNote">Rent share</span></div>
+        <div class="kv"><span class="k">Total</span><span class="v accent" id="revTotal">₦5,010.00</span></div>
+      </div>
+      <div class="alert info"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-warning-circle"></use></svg> Check the name. Transfers to the wrong account may not be recoverable.</div>
+      <div class="btn-stack">
+        <button class="btn-primary" onclick="go('send-pin')">Confirm and send</button>
+        <button class="btn-secondary" onclick="go('send-amount')">Edit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authorise PIN -->
+  <div class="screen" id="send-pin">
+    <div class="topbar"><button class="icon-btn" type="button" onclick="go('send-review')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="page-title"></div><div class="topbar-end"></div></div>
+    <div class="screen-body" style="display:flex;flex-direction:column;text-align:center;">
+      <div class="display" style="font-size:24px;">Enter your PIN</div>
+      <div class="muted">to send ₦5,010.00 to <span id="pinTo">Ada Okafor</span></div>
+      <div class="pin-row" id="sendPinDots"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>
+      <div class="keypad" id="sendPinKeys"></div>
+      <div class="btn-stack"><button class="btn-primary" onclick="go('success')">Authorise</button></div>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div class="screen" id="success">
+    <div class="screen-body center" style="padding-top:80px;">
+      <div class="hero-icon ok"><svg class="icon" width="48" height="48" aria-hidden="true"><use href="#i-check"></use></svg></div>
+      <div class="display" style="font-size:24px;" id="successTitle">₦5,000 sent</div>
+      <div class="muted" id="successBody">Ada Ngozi Okafor will receive it in seconds. Ref MP-2026-48213.</div>
+      <div class="btn-stack">
+        <button class="btn-primary" onclick="goHome()">Done</button>
+        <button class="btn-secondary" onclick="openSoon('share')">Share receipt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receive -->
+  <div class="screen" id="receive">
+    <div class="topbar"><button class="icon-btn" type="button" onclick="back()" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="page-title">Receive money</div><div class="topbar-end"></div></div>
+    <div class="screen-body" style="display:flex;flex-direction:column;">
+      <div class="muted">Share these details to get paid from any Nigerian bank.</div>
+      <div class="account-card">
+        <div class="kv"><span class="k">Account name</span><span class="v">Loveday Akunna</span></div>
+        <div class="kv"><span class="k">Bank</span><span class="v">MustardPay (partner bank)</span></div>
+        <div class="acct-num">
+          <div><div class="k" style="font-size:12px;color:var(--muted);">Account number</div><strong>012 345 6789</strong></div>
+          <button class="icon-btn" type="button" onclick="copyAccount()" aria-label="Copy account number"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-copy"></use></svg></button>
+        </div>
+      </div>
+      <div class="qr-box">
+        <div class="qr-placeholder" aria-hidden="true"></div>
+        <div class="muted" style="font-size:12px;">Scan to pay Loveday</div>
+      </div>
+      <div class="btn-stack">
+        <button class="btn-primary" onclick="copyAccount(); showToast('Details copied');">Share details</button>
+        <button class="btn-secondary" onclick="go('request')">Request a specific amount</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Request money -->
+  <div class="screen" id="request">
+    <div class="topbar"><button class="icon-btn" type="button" onclick="go('receive')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="page-title">Request money</div><div class="topbar-end"></div></div>
+    <div class="screen-body" style="display:flex;flex-direction:column;">
+      <div class="field"><label>From</label><input class="input" value="Chidi Eze · 0803 111 2222"></div>
+      <div class="amount-hero"><div class="big">₦15,000</div><div class="sub">They’ll get a payment link by SMS</div></div>
+      <div class="field"><label>What’s it for?</label><input class="input" value="Owambe aso-ebi contribution"></div>
+      <div class="alert info"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-warning-circle"></use></svg> Requests expire after 7 days. You can cancel any time.</div>
+      <div class="btn-stack"><button class="btn-primary" onclick="showToast('Request sent'); goHome();">Send request</button></div>
+    </div>
+  </div>
+
+  <!-- Transactions (Payments tab) -->
+  <div class="screen" id="transactions">
+    <div class="topbar"><div></div><div class="page-title">Transactions</div><div class="topbar-end"></div></div>
+    <div class="screen-body tab-pad">
+      <input class="search" placeholder="Search transactions" style="margin-bottom:12px;">
+      <div class="chip-row" id="txFilters">
+        <button class="chip on" type="button">All</button>
+        <button class="chip" type="button">Money in</button>
+        <button class="chip" type="button">Money out</button>
+        <button class="chip" type="button">Bills</button>
+      </div>
+      <div class="group-label">TODAY</div>
+      <div class="tx-item"><div class="tx-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></div><div class="tx-meta"><div class="tx-name">To Ada Okafor</div><div class="tx-date">2:14 PM · Transfer</div></div><div class="tx-amount">−₦5,010</div></div>
+      <div class="tx-item"><div class="tx-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-device-mobile"></use></svg></div><div class="tx-meta"><div class="tx-name">Airtime — 0803 000 0000</div><div class="tx-date">11:02 AM</div></div><div class="tx-amount">−₦1,000</div></div>
+      <div class="group-label">YESTERDAY</div>
+      <div class="tx-item"><div class="tx-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-lightning"></use></svg></div><div class="tx-meta"><div class="tx-name">Electricity — prepaid</div><div class="tx-date">6:40 PM · Token issued</div></div><div class="tx-amount">−₦12,400</div></div>
+      <div class="tx-item"><div class="tx-icon credit"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow-down-left"></use></svg></div><div class="tx-meta"><div class="tx-name">From Chidi Eze</div><div class="tx-date">9:15 AM · Transfer</div></div><div class="tx-amount credit">+₦25,000</div></div>
+      <div class="tx-item"><div class="tx-icon credit"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-credit-card"></use></svg></div><div class="tx-meta"><div class="tx-name">Card top-up</div><div class="tx-date">8:03 AM</div></div><div class="tx-amount credit">+₦50,000</div></div>
     </div>
     <div class="bottom-nav">
       <div class="nav-item" onclick="go('home')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house"></use></svg></div>Home</div>
-      <div class="nav-item active" onclick="go('transfer')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right-fill"></use></svg></div>Payments</div>
+      <div class="nav-item active" onclick="go('transactions')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right-fill"></use></svg></div>Payments</div>
       <div class="nav-item" onclick="go('cards')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-credit-card"></use></svg></div>Cards</div>
       <div class="nav-item" onclick="go('profile')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg></div>Profile</div>
     </div>
@@ -362,20 +766,27 @@ body {
 
   <!-- Bills -->
   <div class="screen" id="bills">
-    <div class="header"><button class="back" onclick="go('home')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="logo">Bills</div><div></div></div>
-    <div style="padding:20px;">
-      <div class="grid" style="grid-template-columns:repeat(3,1fr); gap:16px;">
-        <div class="action-item"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-lightning"></use></svg></div><div class="action-label">Electricity</div></div>
-        <div class="action-item"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-globe-simple"></use></svg></div><div class="action-label">Internet</div></div>
-        <div class="action-item"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-television-simple"></use></svg></div><div class="action-label">Cable TV</div></div>
-        <div class="action-item"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-drop"></use></svg></div><div class="action-label">Water</div></div>
-        <div class="action-item"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-graduation-cap"></use></svg></div><div class="action-label">School</div></div>
-        <div class="action-item"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-first-aid"></use></svg></div><div class="action-label">Health</div></div>
+    <div class="topbar"><div></div><div class="page-title">Pay bills</div><div class="topbar-end"></div></div>
+    <div class="screen-body tab-pad">
+      <input class="search" placeholder="Search billers" style="margin-bottom:16px;">
+      <div class="grid-4">
+        <div class="action-item" onclick="go('airtime')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-device-mobile"></use></svg></div><div class="action-label">Airtime</div></div>
+        <div class="action-item" onclick="openSoon('data')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-cell-signal-high"></use></svg></div><div class="action-label">Data</div></div>
+        <div class="action-item" onclick="openSoon('electricity')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-lightning"></use></svg></div><div class="action-label">Electricity</div></div>
+        <div class="action-item" onclick="openSoon('tv')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-television-simple"></use></svg></div><div class="action-label">TV</div></div>
+        <div class="action-item" onclick="openSoon('internet')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-globe-simple"></use></svg></div><div class="action-label">Internet</div></div>
+        <div class="action-item" onclick="openSoon('transport')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-bus"></use></svg></div><div class="action-label">Transport</div></div>
+        <div class="action-item" onclick="openSoon('education')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-graduation-cap"></use></svg></div><div class="action-label">Education</div></div>
+        <div class="action-item" onclick="openSoon('more')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-dots-three"></use></svg></div><div class="action-label">More</div></div>
       </div>
+      <div class="section-head" style="margin-top:24px;"><div class="section-title">Saved billers</div><button class="see-all" type="button" onclick="openSoon('savedbillers')">See all</button></div>
+      <div class="list-row" onclick="openSoon('electricity')"><div class="list-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-lightning"></use></svg></div><div class="tx-meta"><div class="tx-name">Electricity — prepaid</div><div class="tx-date">Meter 0451 2233 901</div></div><svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
+      <div class="list-row" onclick="go('airtime')"><div class="list-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-device-mobile"></use></svg></div><div class="tx-meta"><div class="tx-name">Airtime — my line</div><div class="tx-date">0803 000 0000</div></div><svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
+      <div class="list-row" onclick="openSoon('tv')"><div class="list-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-television-simple"></use></svg></div><div class="tx-meta"><div class="tx-name">Cable TV</div><div class="tx-date">Smartcard 7023 4411</div></div><svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
     </div>
     <div class="bottom-nav">
       <div class="nav-item" onclick="go('home')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house"></use></svg></div>Home</div>
-      <div class="nav-item active" onclick="go('transfer')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right-fill"></use></svg></div>Payments</div>
+      <div class="nav-item active" onclick="go('transactions')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right-fill"></use></svg></div>Payments</div>
       <div class="nav-item" onclick="go('cards')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-credit-card"></use></svg></div>Cards</div>
       <div class="nav-item" onclick="go('profile')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg></div>Profile</div>
     </div>
@@ -383,82 +794,72 @@ body {
 
   <!-- Airtime -->
   <div class="screen" id="airtime">
-    <div class="header"><button class="back" onclick="go('home')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="logo">Airtime</div><div></div></div>
-    <div style="padding:20px;">
-      <input class="input" placeholder="Phone number">
-      <div style="display:flex; gap:10px; margin-bottom:16px;">
-        <button class="bal-btn" style="background:var(--card); color:white;">MTN</button>
-        <button class="bal-btn" style="background:var(--card); color:white;">Airtel</button>
-        <button class="bal-btn" style="background:var(--card); color:white;">Glo</button>
+    <div class="topbar"><button class="icon-btn" type="button" onclick="back()" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="page-title">Airtime</div><div class="topbar-end"></div></div>
+    <div class="screen-body" style="display:flex;flex-direction:column;">
+      <div class="field"><label>Phone number</label><input class="input" value="0803 000 0000"><div class="help">Network detected automatically</div></div>
+      <div class="chip-row" id="netChips">
+        <button class="chip on" type="button">Network A</button>
+        <button class="chip" type="button">Network B</button>
+        <button class="chip" type="button">Network C</button>
+        <button class="chip" type="button">Network D</button>
       </div>
-      <input class="input" placeholder="Amount (₦)">
-      <button class="btn-primary" onclick="go('success')">Buy Airtime</button>
+      <div class="field"><label>Amount</label>
+        <div class="chip-row" id="airChips">
+          <button class="chip" type="button" onclick="setAir(100)">₦100</button>
+          <button class="chip" type="button" onclick="setAir(200)">₦200</button>
+          <button class="chip" type="button" onclick="setAir(500)">₦500</button>
+          <button class="chip on" type="button" onclick="setAir(1000)">₦1,000</button>
+          <button class="chip" type="button" onclick="setAir(2000)">₦2,000</button>
+          <button class="chip" type="button" onclick="setAir(5000)">₦5,000</button>
+        </div>
+      </div>
+      <div class="field"><label>Or enter amount</label><input class="input" id="airAmt" value="₦1,000"></div>
+      <div class="alert success"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-check"></use></svg> 2% cashback on airtime this week</div>
+      <div class="btn-stack"><button class="btn-primary" id="airBuy" onclick="buyAirtime()">Buy ₦1,000 airtime</button></div>
     </div>
   </div>
-
-  <!-- Success -->
-  <div class="screen" id="success">
-    <div style="text-align:center; padding:100px 20px;">
-      <div style="width:80px;height:80px;border-radius:50%;background:var(--mustard);color:#111;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:40px;"><svg class="icon" width="40" height="40" aria-hidden="true"><use href="#i-check"></use></svg></div>
-      <div style="font-size:24px; font-weight:800; margin-bottom:8px;">Successful</div>
-      <div style="color:var(--muted); margin-bottom:32px;">₦5,000 sent to Ada Okafor</div>
-      <button class="btn-primary" onclick="go('home')">Done</button>
-    </div>
-  </div>
-
 
   <!-- Cards -->
   <div class="screen" id="cards">
-    <div class="header"><div class="logo">Cards</div><div></div></div>
-    <div class="virtual-card" id="virtualCard">
-      <div class="virtual-card-badge" id="frozenBadge"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-snowflake"></use></svg> Frozen</div>
-      <div class="virtual-card-top">
-        <div class="virtual-card-brand">MustardPay</div>
-        <div class="virtual-card-type">Virtual · Debit</div>
+    <div class="topbar"><div></div><div class="page-title">Cards</div><div class="topbar-end"></div></div>
+    <div class="screen-body tab-pad">
+      <div class="virtual-card" id="virtualCard">
+        <div class="virtual-card-badge"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-snowflake"></use></svg> Frozen</div>
+        <div class="virtual-card-top">
+          <div class="virtual-card-brand">MustardPay</div>
+          <div class="virtual-card-type">Virtual · Debit</div>
+        </div>
+        <div class="virtual-card-chip" aria-hidden="true"></div>
+        <div class="virtual-card-num" id="cardNumber">••••  ••••  ••••  4821</div>
+        <div class="virtual-card-bottom">
+          <div class="virtual-card-name">LOVEDAY AKUNNA</div>
+          <div class="virtual-card-exp">09/29</div>
+        </div>
       </div>
-      <div class="virtual-card-chip" aria-hidden="true"></div>
-      <div class="virtual-card-num" id="cardNumber">••••  ••••  ••••  4821</div>
-      <div class="virtual-card-bottom">
-        <div class="virtual-card-name">LOVEDAY AKUNNA</div>
-        <div class="virtual-card-exp">09/29</div>
-      </div>
-    </div>
-    <div class="section">
-      <div class="grid">
+      <div class="qa-row" style="margin-bottom:20px;">
         <div class="action-item" onclick="toggleFreeze()"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-snowflake"></use></svg></div><div class="action-label">Freeze</div></div>
         <div class="action-item" onclick="toggleCardDetails()"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-eye"></use></svg></div><div class="action-label">Show details</div></div>
         <div class="action-item" onclick="openSoon('changepin')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-lock-simple"></use></svg></div><div class="action-label">Change PIN</div></div>
         <div class="action-item" onclick="openSoon('limits')"><div class="action-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-gauge"></use></svg></div><div class="action-label">Limits</div></div>
       </div>
-    </div>
-    <div class="section">
       <div class="section-title">Card settings</div>
       <div class="toggle-row">
-        <div class="toggle-text">
-          <div class="toggle-title">Online payments</div>
-          <div class="toggle-sub">Use this card on websites and apps</div>
-        </div>
-        <button type="button" class="toggle on" id="toggleOnline" aria-label="Online payments" aria-pressed="true" onclick="toggleSwitch(this)"></button>
+        <div><div class="toggle-title">Online payments</div><div class="toggle-sub">Use this card on websites and apps</div></div>
+        <button type="button" class="toggle on" aria-label="Online payments" aria-pressed="true" onclick="toggleSwitch(this)"></button>
       </div>
       <div class="toggle-row">
-        <div class="toggle-text">
-          <div class="toggle-title">International payments</div>
-          <div class="toggle-sub">Off by default to reduce fraud</div>
-        </div>
-        <button type="button" class="toggle" id="toggleIntl" aria-label="International payments" aria-pressed="false" onclick="toggleSwitch(this)"></button>
+        <div><div class="toggle-title">International payments</div><div class="toggle-sub">Off by default to reduce fraud</div></div>
+        <button type="button" class="toggle" aria-label="International payments" aria-pressed="false" onclick="toggleSwitch(this)"></button>
       </div>
       <div class="spend-row" onclick="openSoon('limits')">
         <div class="tx-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-credit-card"></use></svg></div>
-        <div class="spend-meta">
-          <div class="tx-name">Monthly spend</div>
-          <div class="tx-date">₦38,200 of ₦150,000 limit</div>
-        </div>
+        <div class="tx-meta"><div class="tx-name">Monthly spend</div><div class="tx-date">₦38,200 of ₦150,000 limit</div></div>
         <svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg>
       </div>
     </div>
     <div class="bottom-nav">
       <div class="nav-item" onclick="go('home')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house"></use></svg></div>Home</div>
-      <div class="nav-item" onclick="go('transfer')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right"></use></svg></div>Payments</div>
+      <div class="nav-item" onclick="go('transactions')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right"></use></svg></div>Payments</div>
       <div class="nav-item active" onclick="go('cards')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-credit-card-fill"></use></svg></div>Cards</div>
       <div class="nav-item" onclick="go('profile')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"></use></svg></div>Profile</div>
     </div>
@@ -466,28 +867,58 @@ body {
 
   <!-- Profile -->
   <div class="screen" id="profile">
-    <div class="header"><div class="logo">Profile</div><div></div></div>
-    <div class="identity-card">
-      <div class="identity-avatar" aria-hidden="true">LA</div>
-      <div>
-        <div class="identity-name">Loveday Akunna</div>
-        <div class="identity-meta">Tier 2 · Verified</div>
+    <div class="topbar"><div></div><div class="page-title">Profile</div><div class="topbar-end"></div></div>
+    <div class="screen-body tab-pad">
+      <div class="identity-card">
+        <div class="identity-avatar" aria-hidden="true">LA</div>
+        <div>
+          <div class="identity-name">Loveday Akunna</div>
+          <div class="identity-meta">Tier 2 · Verified</div>
+        </div>
       </div>
-    </div>
-    <div style="padding:0 20px;">
-      <div class="tx-item"><div>Account Number</div><div>0123456789</div></div>
-      <div class="tx-item"><div>Bank</div><div>MustardPay</div></div>
-      <div class="tx-item"><div>KYC</div><div style="color:var(--success);">Verified</div></div>
+      <div class="list-row" onclick="openSoon('personal')"><div class="list-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-user"></use></svg></div><div class="tx-meta"><div class="tx-name">Personal details</div><div class="tx-date">Name, email, address</div></div><svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
+      <div class="list-row" onclick="go('security')"><div class="list-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-shield-check"></use></svg></div><div class="tx-meta"><div class="tx-name">Security</div><div class="tx-date">PIN, Face ID, devices</div></div><svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
+      <div class="list-row" onclick="openSoon('limits')"><div class="list-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-gauge"></use></svg></div><div class="tx-meta"><div class="tx-name">Limits</div><div class="tx-date">₦500,000 daily transfer</div></div><svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
+      <div class="list-row" onclick="go('notifications')"><div class="list-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-bell"></use></svg></div><div class="tx-meta"><div class="tx-name">Notifications</div><div class="tx-date">Push, SMS, email</div></div><svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
+      <div class="list-row" onclick="openSoon('help')"><div class="list-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-lifebuoy"></use></svg></div><div class="tx-meta"><div class="tx-name">Help &amp; support</div><div class="tx-date">Chat with us 24/7</div></div><svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
+      <div class="btn-stack"><button class="btn-danger" onclick="signOut()">Sign out</button></div>
     </div>
     <div class="bottom-nav">
       <div class="nav-item" onclick="go('home')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-house"></use></svg></div>Home</div>
-      <div class="nav-item" onclick="go('transfer')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right"></use></svg></div>Payments</div>
+      <div class="nav-item" onclick="go('transactions')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrows-left-right"></use></svg></div>Payments</div>
       <div class="nav-item" onclick="go('cards')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-credit-card"></use></svg></div>Cards</div>
       <div class="nav-item active" onclick="go('profile')"><div class="nav-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-user-circle-fill"></use></svg></div>Profile</div>
     </div>
   </div>
 
-  <!-- Coming soon sheet (placeholder for features not built in this prototype) -->
+  <!-- Security -->
+  <div class="screen" id="security">
+    <div class="topbar"><button class="icon-btn" type="button" onclick="go('profile')" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="page-title">Security</div><div class="topbar-end"></div></div>
+    <div class="screen-body">
+      <div class="toggle-row"><div><div class="toggle-title">Face ID</div><div class="toggle-sub">Unlock and approve up to ₦20,000</div></div><button type="button" class="toggle on" aria-label="Face ID" aria-pressed="true" onclick="toggleSwitch(this)"></button></div>
+      <div class="toggle-row"><div><div class="toggle-title">Hide balance on home</div><div class="toggle-sub">Tap the eye to reveal</div></div><button type="button" class="toggle" aria-label="Hide balance on home" aria-pressed="false" onclick="toggleSwitch(this)"></button></div>
+      <div class="toggle-row"><div><div class="toggle-title">Sign-in alerts</div><div class="toggle-sub">Notify me about new devices</div></div><button type="button" class="toggle on" aria-label="Sign-in alerts" aria-pressed="true" onclick="toggleSwitch(this)"></button></div>
+      <div class="list-row" onclick="openSoon('changepin')"><div class="list-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-lock-simple"></use></svg></div><div class="tx-meta"><div class="tx-name">Change PIN</div><div class="tx-date">Last changed 3 months ago</div></div><svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
+      <div class="list-row" onclick="openSoon('devices')"><div class="list-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-device-mobile"></use></svg></div><div class="tx-meta"><div class="tx-name">Devices</div><div class="tx-date">iPhone 16 Pro Max · this device</div></div><svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
+      <div class="list-row" onclick="openSoon('twostep')"><div class="list-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-shield-check"></use></svg></div><div class="tx-meta"><div class="tx-name">Two-step verification</div><div class="tx-date">SMS + PIN</div></div><svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
+      <div class="alert info"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-warning-circle"></use></svg> MustardPay will never ask for your PIN or OTP by phone, SMS or email.</div>
+    </div>
+  </div>
+
+  <!-- Notifications -->
+  <div class="screen" id="notifications">
+    <div class="topbar"><button class="icon-btn" type="button" onclick="back()" aria-label="Back"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-caret-left"></use></svg></button><div class="page-title">Notifications</div><div class="topbar-end"></div></div>
+    <div class="screen-body">
+      <div class="group-label">TODAY</div>
+      <div class="list-row"><div class="list-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow-down-left"></use></svg></div><div class="tx-meta"><div class="tx-name">You received ₦25,000</div><div class="tx-date">From Chidi Eze · 9:15 AM</div></div><svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
+      <div class="list-row"><div class="list-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-shield-check"></use></svg></div><div class="tx-meta"><div class="tx-name">New sign-in on iPhone 16</div><div class="tx-date">Lagos · 8:02 AM · Wasn’t you? Tap to secure</div></div><svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
+      <div class="list-row"><div class="list-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-lightning"></use></svg></div><div class="tx-meta"><div class="tx-name">Electricity token ready</div><div class="tx-date">4521 8890 1123 4456 7781</div></div><svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
+      <div class="group-label">EARLIER</div>
+      <div class="list-row"><div class="list-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-check"></use></svg></div><div class="tx-meta"><div class="tx-name">KYC verified</div><div class="tx-date">Daily limit raised to ₦500,000</div></div><svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
+      <div class="list-row"><div class="list-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-snowflake"></use></svg></div><div class="tx-meta"><div class="tx-name">Card frozen</div><div class="tx-date">You froze card ••4821</div></div><svg class="icon icon-trail" width="16" height="16" aria-hidden="true"><use href="#i-caret-right"></use></svg></div>
+    </div>
+  </div>
+
   <div class="sheet-backdrop" id="soonBackdrop" onclick="closeSoon()"></div>
   <div class="sheet" id="soonSheet" role="dialog" aria-modal="true" aria-labelledby="soonTitle">
     <div class="sheet-handle"></div>
@@ -496,35 +927,167 @@ body {
     <div class="sheet-text" id="soonText"></div>
     <button class="btn-primary" onclick="closeSoon()">Got it</button>
   </div>
+  <div class="toast" id="toast" role="status"></div>
 </div>
-
 <script>
+
 const SOON = {
   addmoney: ['plus', 'Add money', 'Funding the wallet from a bank card or transfer'],
   scan: ['scan', 'Scan to pay', 'Paying by scanning a QR code'],
-  changepin: ['lock-simple', 'Change PIN', 'Changing the card PIN'],
-  limits: ['gauge', 'Limits', 'Viewing and editing card spending limits'],
+  changepin: ['lock-simple', 'Change PIN', 'Changing your PIN'],
+  limits: ['gauge', 'Limits', 'Viewing and editing spending limits'],
+  more: ['dots-three', 'More', 'Savings, loans and extra billers are on the roadmap'],
   savings: ['piggy-bank', 'Savings', 'Goal-based savings'],
   loans: ['bank', 'Loans', 'Small instant loans'],
-  more: ['dots-three', 'More', 'Extra services'],
-  airtime: ['device-mobile', 'Airtime', 'Buying airtime']
+  data: ['cell-signal-high', 'Data', 'Buying a mobile data bundle'],
+  electricity: ['lightning', 'Electricity', 'Paying an electricity bill'],
+  tv: ['television-simple', 'TV', 'Paying a cable TV subscription'],
+  internet: ['globe-simple', 'Internet', 'Paying an internet bill'],
+  transport: ['bus', 'Transport', 'Paying transport and toll bills'],
+  education: ['graduation-cap', 'Education', 'Paying school fees'],
+  personal: ['user', 'Personal details', 'Editing your name, email and address'],
+  help: ['lifebuoy', 'Help & support', 'Chat support'],
+  share: ['export', 'Share receipt', 'Sharing or downloading a receipt'],
+  forgotpin: ['lock-simple', 'Forgot PIN', 'Resetting your PIN'],
+  devices: ['device-mobile', 'Devices', 'Managing signed-in devices'],
+  twostep: ['shield-check', 'Two-step verification', 'Adding a second sign-in step'],
+  editcontacts: ['user', 'Edit recipients', 'Managing saved recipients'],
+  savedbillers: ['lightning', 'Saved billers', 'Managing your saved billers']
 };
 function iconSvg(name, size) {
   return '<svg class="icon" width="'+size+'" height="'+size+'" aria-hidden="true"><use href="#i-'+name+'"></use></svg>';
 }
+let stack = [];
+function go(screen, opts) {
+  opts = opts || {};
+  closeSoon();
+  if (screen === 'transfer') screen = 'send';
+  const el = document.getElementById(screen);
+  if (!el || !el.classList.contains('screen')) { openSoon(screen); return; }
+  const cur = document.querySelector('.screen.active');
+  if (cur && cur.id !== screen && !opts.replace) stack.push(cur.id);
+  if (opts.replace) stack = [];
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  el.querySelectorAll('.screen-body').forEach(b => { b.scrollTop = 0; });
+}
+function back() {
+  const id = stack.pop() || 'home';
+  const el = document.getElementById(id);
+  closeSoon();
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  (el || document.getElementById('home')).classList.add('active');
+}
+function goHome() { go('home', {replace: true}); }
+function signOut() { stack = []; go('onboarding', {replace: true}); }
 function openSoon(key) {
   const d = SOON[key] || ['dots-three', key.charAt(0).toUpperCase() + key.slice(1), 'This feature'];
   document.getElementById('soonIcon').innerHTML = iconSvg(d[0], 28);
   document.getElementById('soonTitle').textContent = d[1] + ' — coming soon';
-  document.getElementById('soonText').textContent = d[2] + " is on the roadmap but isn't built in this prototype. Try Transfer, Bills or Airtime.";
+  const extra = (key === 'more')
+    ? " Savings and loans aren't built in this prototype yet. Airtime, bills, send and receive are available from Home."
+    : " is on the roadmap but isn't built in this prototype.";
+  document.getElementById('soonText').textContent = d[2] + extra;
   document.getElementById('soonBackdrop').classList.add('open');
   document.getElementById('soonSheet').classList.add('open');
 }
 function closeSoon() {
-  document.getElementById('soonBackdrop').classList.remove('open');
-  document.getElementById('soonSheet').classList.remove('open');
+  const a = document.getElementById('soonBackdrop');
+  const b = document.getElementById('soonSheet');
+  if (a) a.classList.remove('open');
+  if (b) b.classList.remove('open');
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSoon(); });
+
+function setGreeting() {
+  const h = new Date().getHours();
+  const hello = h < 12 ? 'Good morning,' : h < 17 ? 'Good afternoon,' : 'Good evening,';
+  const el = document.getElementById('homeHello');
+  if (el) el.textContent = hello;
+}
+setGreeting();
+
+let balanceVisible = true;
+function toggleBalance() {
+  balanceVisible = !balanceVisible;
+  document.getElementById('balanceAmount').textContent = balanceVisible ? '₦124,580.00' : '₦••••••••';
+  document.getElementById('eyeBtn').innerHTML = iconSvg(balanceVisible ? 'eye' : 'eye-slash', 22);
+  document.getElementById('eyeBtn').setAttribute('aria-label', balanceVisible ? 'Hide balance' : 'Show balance');
+}
+
+function copyAccount() {
+  const text = '0123456789';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(function(){});
+  }
+  showToast('Account number copied');
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+const recipient = { name: 'Ada Ngozi Okafor', bank: 'Lagoon Bank', acct: '0123456789', ini: 'AO' };
+function pickRecipient(name, bank, acct, ini) {
+  recipient.name = name; recipient.bank = bank; recipient.acct = acct; recipient.ini = ini;
+  const input = document.getElementById('acctInput');
+  if (input) input.value = acct;
+  updateLookup();
+  syncRecipientUI();
+}
+function onAcctInput() {
+  const v = (document.getElementById('acctInput').value || '').replace(/\s/g,'');
+  if (v === '0123456789') pickRecipient('Ada Ngozi Okafor','Lagoon Bank','0123456789','AO');
+  else updateLookup(false);
+}
+function updateLookup(ok) {
+  const el = document.getElementById('nameLookup');
+  if (!el) return;
+  if (ok === false) { el.style.display = 'none'; return; }
+  el.style.display = 'flex';
+  el.innerHTML = iconSvg('check', 18) + ' ' + recipient.name.toUpperCase() + ' · ' + recipient.bank + ' (verified)';
+}
+function syncRecipientUI() {
+  const set = (id, val) => { const n = document.getElementById(id); if (n) n.textContent = val; };
+  set('amtAv', recipient.ini);
+  set('amtName', recipient.name);
+  set('amtBank', recipient.bank + ' · ' + recipient.acct);
+  set('revName', recipient.name);
+  set('revBank', recipient.bank);
+  set('revAcct', recipient.acct);
+  set('pinTo', recipient.name.split(' ')[0] + ' ' + (recipient.name.split(' ')[1] || ''));
+}
+
+let sendAmt = 5000;
+function formatNaira(n) { return '₦' + n.toLocaleString('en-NG'); }
+function setAmount(n) {
+  sendAmt = n;
+  document.getElementById('sendAmount').textContent = formatNaira(n);
+  document.getElementById('reviewAmount').textContent = formatNaira(n) + '.00';
+  document.getElementById('revTotal').textContent = formatNaira(n + 10) + (String(n+10).indexOf('.')>=0?'':'.00');
+  document.getElementById('revTotal').textContent = formatNaira(n + 10) + '.00';
+  document.getElementById('successTitle').textContent = formatNaira(n) + ' sent';
+  const note = (document.getElementById('sendNote') || {}).value || 'Rent share';
+  document.getElementById('revNote').textContent = note;
+  document.querySelectorAll('#amtChips .chip').forEach(c => {
+    c.classList.toggle('on', c.textContent.replace(/[₦,]/g,'') === String(n));
+  });
+}
+function buyAirtime() {
+  const raw = (document.getElementById('airAmt').value || '₦1,000');
+  document.getElementById('successTitle').textContent = raw + ' airtime bought';
+  document.getElementById('successBody').textContent = 'Sent to 0803 000 0000. Ref MP-2026-55901.';
+  go('success');
+}
+function setAir(n) {
+  document.getElementById('airAmt').value = formatNaira(n);
+  document.getElementById('airBuy').textContent = 'Buy ' + formatNaira(n) + ' airtime';
+  document.querySelectorAll('#airChips .chip').forEach(c => {
+    c.classList.toggle('on', c.textContent.replace(/[₦,]/g,'') === String(n));
+  });
+}
 
 const CARD_MASKED = '••••  ••••  ••••  4821';
 const CARD_FULL = '5412  8890  3341  4821';
@@ -532,20 +1095,61 @@ function toggleCardDetails() {
   const el = document.getElementById('cardNumber');
   el.textContent = el.textContent === CARD_MASKED ? CARD_FULL : CARD_MASKED;
 }
-function toggleFreeze() {
-  document.getElementById('virtualCard').classList.toggle('frozen');
-}
+function toggleFreeze() { document.getElementById('virtualCard').classList.toggle('frozen'); }
 function toggleSwitch(btn) {
   const on = btn.classList.toggle('on');
   btn.setAttribute('aria-pressed', on ? 'true' : 'false');
 }
-function go(screen) {
-  closeSoon();
-  const el = document.getElementById(screen);
-  if (!el || !el.classList.contains('screen')) { openSoon(screen); return; }
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  el.classList.add('active');
+
+function wireChips(id) {
+  const row = document.getElementById(id);
+  if (!row) return;
+  row.addEventListener('click', e => {
+    const chip = e.target.closest('.chip');
+    if (!chip || !row.contains(chip)) return;
+    if (id === 'amtChips' || id === 'airChips') return;
+    row.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+    chip.classList.add('on');
+  });
 }
+['txFilters','netChips'].forEach(wireChips);
+
+function makeKeypad(containerId, onDigit) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  const keys = ['1','2','3','4','5','6','7','8','9','.','0','←'];
+  el.innerHTML = keys.map(k => '<button type="button" class="key" data-k="'+k+'">'+k+'</button>').join('');
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.key');
+    if (b) onDigit(b.getAttribute('data-k'));
+  });
+}
+function pinHandler(dotsId, onDone) {
+  let val = '';
+  const dots = () => document.querySelectorAll('#'+dotsId+' .pin-dot');
+  return function(k) {
+    if (k === '←') val = val.slice(0, -1);
+    else if (k === '.' ) return;
+    else if (val.length < 4) val += k;
+    dots().forEach((d,i) => d.classList.toggle('on', i < val.length));
+    if (val.length === 4 && onDone) setTimeout(onDone, 200);
+  };
+}
+makeKeypad('createPinKeys', pinHandler('createPinDots', function(){ go('signup-face'); }));
+makeKeypad('unlockKeys', pinHandler('unlockPinDots', function(){ goHome(); }));
+makeKeypad('sendPinKeys', pinHandler('sendPinDots', function(){ go('success'); }));
+makeKeypad('amtKeys', function(k) {
+  let n = sendAmt;
+  if (k === '←') n = Math.floor(n / 10);
+  else if (k === '.') return;
+  else {
+    const s = String(n === 0 ? '' : n) + k;
+    n = parseInt(s, 10);
+    if (n > 10000000) return;
+  }
+  setAmount(n || 0);
+});
+
 </script>
 </body>
 </html>
