@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Whitray — Full Booking Experience</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet">
 <style>
@@ -334,6 +335,7 @@ body {
   background: var(--orange);
   color: white;
 }
+.cal-day.disabled { opacity:.3; pointer-events:none; }
 </style>
 </head>
 <body>
@@ -390,7 +392,7 @@ body {
       <div class="calendar">
         <div class="cal-header">
           <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
-          <div class="cal-month" id="calMonth">March 2026</div>
+          <div class="cal-month" id="calMonth"></div>
           <button class="cal-nav" onclick="changeMonth(1)">›</button>
         </div>
         <div class="cal-days">
@@ -403,7 +405,7 @@ body {
       <div class="calendar" id="returnCal" style="display:none;">
         <div class="cal-header">
           <button class="cal-nav" onclick="changeReturnMonth(-1)">‹</button>
-          <div class="cal-month" id="returnMonth">March 2026</div>
+          <div class="cal-month" id="returnMonth"></div>
           <button class="cal-nav" onclick="changeReturnMonth(1)">›</button>
         </div>
         <div class="cal-grid" id="returnGrid"></div>
@@ -523,7 +525,7 @@ body {
         <div class="sub" style="margin-bottom:16px;">Reference: WR-48291</div>
         <div class="price-box">
           <div class="price-row"><span>Route</span><span id="confRoute">Lagos › Accra</span></div>
-          <div class="price-row"><span>Date</span><span id="confDate">7 March 2026 · 09:00 AM</span></div>
+          <div class="price-row"><span>Date</span><span id="confDate"></span></div>
           <div class="price-row"><span>Vehicle</span><span id="confVehicle">Standard Coach</span></div>
           <div class="price-row total"><span>Paid</span><span id="confTotal">₦90,000</span></div>
         </div>
@@ -552,8 +554,13 @@ const vehicles = [
 let tripType = 'oneway';
 let selectedRoute = null;
 let selectedVehicle = null;
-let currentMonth = 2, currentYear = 2026, selectedDate = null;
-let returnMonth = 2, returnYear = 2026, returnDate = null;
+const TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+let currentMonth = TODAY.getMonth(), currentYear = TODAY.getFullYear();
+let selectedDate = TODAY.getDate();            // defaults to today
+let selDateObj = new Date(TODAY);
+let returnMonth = TODAY.getMonth(), returnYear = TODAY.getFullYear();
+let returnDate = null;                          // Date object once chosen
 let selectedSlot = null;
 let pax = 2;
 let basePrice = 45000;
@@ -565,6 +572,7 @@ function setTripType(type) {
   document.getElementById('returnLabel').style.display = type === 'return' ? 'block' : 'none';
   document.getElementById('returnCal').style.display = type === 'return' ? 'block' : 'none';
   updateContinue1();
+  updateContinue2();
 }
 
 function renderRoutes() {
@@ -624,24 +632,55 @@ function renderCalendar() {
   grid.innerHTML = '';
   const firstDay = new Date(currentYear, currentMonth, 1).getDay();
   const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  document.getElementById('calMonth').textContent = `${months[currentMonth]} ${currentYear}`;
+  document.getElementById('calMonth').textContent = `${MONTHS[currentMonth]} ${currentYear}`;
   for (let i = 0; i < firstDay; i++) grid.appendChild(document.createElement('div'));
   for (let day = 1; day <= daysInMonth; day++) {
+    const date = new Date(currentYear, currentMonth, day);
     const d = document.createElement('div');
     d.className = 'cal-day';
     d.textContent = day;
-    if (day === selectedDate && currentMonth === 2) d.classList.add('selected');
-    d.onclick = () => { selectedDate = day; renderCalendar(); updateContinue2(); };
+    if (date < TODAY) d.classList.add('disabled');
+    if (selDateObj && date.getTime() === selDateObj.getTime()) d.classList.add('selected');
+    d.onclick = () => {
+      selDateObj = date; selectedDate = day;
+      if (returnDate && returnDate < selDateObj) returnDate = null;
+      renderCalendar(); renderReturnCalendar(); updateContinue2();
+    };
     grid.appendChild(d);
   }
 }
 
 function changeMonth(delta) {
-  currentMonth += delta;
-  if (currentMonth < 0) { currentMonth = 11; currentYear--; }
-  if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+  const target = new Date(currentYear, currentMonth + delta, 1);
+  if (target < new Date(TODAY.getFullYear(), TODAY.getMonth(), 1)) return;   // no past months
+  currentMonth = target.getMonth(); currentYear = target.getFullYear();
   renderCalendar();
+}
+
+function renderReturnCalendar() {
+  const grid = document.getElementById('returnGrid');
+  grid.innerHTML = '';
+  const firstDay = new Date(returnYear, returnMonth, 1).getDay();
+  const daysInMonth = new Date(returnYear, returnMonth + 1, 0).getDate();
+  document.getElementById('returnMonth').textContent = `${MONTHS[returnMonth]} ${returnYear}`;
+  for (let i = 0; i < firstDay; i++) grid.appendChild(document.createElement('div'));
+  for (let day = 1; day <= daysInMonth; day++) {
+    const date = new Date(returnYear, returnMonth, day);
+    const d = document.createElement('div');
+    d.className = 'cal-day';
+    d.textContent = day;
+    if (date < selDateObj) d.classList.add('disabled');
+    if (returnDate && date.getTime() === returnDate.getTime()) d.classList.add('selected');
+    d.onclick = () => { returnDate = date; renderReturnCalendar(); updateContinue2(); };
+    grid.appendChild(d);
+  }
+}
+
+function changeReturnMonth(delta) {
+  const target = new Date(returnYear, returnMonth + delta, 1);
+  if (target < new Date(selDateObj.getFullYear(), selDateObj.getMonth(), 1)) return;
+  returnMonth = target.getMonth(); returnYear = target.getFullYear();
+  renderReturnCalendar();
 }
 
 function renderSlots() {
@@ -682,17 +721,21 @@ function updatePrice() {
 }
 
 function updateContinue2() {
-  document.getElementById('continue2').disabled = !(selectedDate && selectedSlot);
+  document.getElementById('continue2').disabled = !(selectedDate && selectedSlot && (tripType !== 'return' || returnDate));
 }
 
 function goToStep(step) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById('screen' + step).classList.add('active');
-  if (step === 2) { updateRouteDisplay(); renderCalendar(); renderSlots(); updatePrice(); }
+  if (step === 2) { returnMonth = selDateObj.getMonth(); returnYear = selDateObj.getFullYear(); updateRouteDisplay(); renderCalendar(); renderReturnCalendar(); renderSlots(); updatePrice(); updateContinue2(); }
   if (step === 3) renderSeats();
   if (step === 5) {
     document.getElementById('confRoute').textContent = selectedRoute ? `${selectedRoute.from} › ${selectedRoute.to}` : 'Lagos › Accra';
     document.getElementById('confVehicle').textContent = selectedVehicle ? selectedVehicle.name : 'Standard';
+    const fmt = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    let when = `${fmt(selDateObj)} · ${selectedSlot || '09:00 AM'}`;
+    if (tripType === 'return' && returnDate) when += ` → ${fmt(returnDate)}`;
+    document.getElementById('confDate').textContent = when;
   }
 }
 

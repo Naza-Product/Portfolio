@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>ChillFlex — Full Interactive Prototype</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -120,6 +121,14 @@ body {
 .profile-header { text-align: center; padding: 24px 0; }
 .avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--card); margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; }
 .menu-item { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.dl-item { display:flex; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid var(--border); cursor:pointer; }
+.dl-thumb { width:84px; height:52px; border-radius:8px; background:linear-gradient(45deg,#2a2a2a,#1a1a1a); flex-shrink:0; display:flex; align-items:center; justify-content:center; color:var(--muted); }
+.dl-meta { flex:1; min-width:0; }
+.dl-title { font-weight:600; font-size:14px; margin-bottom:2px; }
+.dl-sub { font-size:12px; color:var(--muted); }
+.dl-bar { height:4px; border-radius:4px; background:#2a2a2a; margin-top:8px; overflow:hidden; }
+.dl-bar > span { display:block; height:100%; background:var(--accent); }
+.dl-storage { margin:0 0 16px; padding:14px 16px; background:var(--surface); border:1px solid var(--border); border-radius:12px; font-size:13px; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -176,7 +185,7 @@ body {
     <div class="bottom-nav">
       <div class="nav-item active" onclick="go('home')"><div class="nav-icon">○</div>Home</div>
       <div class="nav-item" onclick="go('explore')"><div class="nav-icon">⌕</div>Explore</div>
-      <div class="nav-item"><div class="nav-icon">⬇️</div>Downloads</div>
+      <div class="nav-item" onclick="go('downloads')"><div class="nav-icon">⬇️</div>Downloads</div>
       <div class="nav-item" onclick="go('profile')"><div class="nav-icon">○</div>Profile</div>
     </div>
   </div>
@@ -194,7 +203,7 @@ body {
     <div class="bottom-nav">
       <div class="nav-item" onclick="go('home')"><div class="nav-icon">○</div>Home</div>
       <div class="nav-item active" onclick="go('explore')"><div class="nav-icon">⌕</div>Explore</div>
-      <div class="nav-item"><div class="nav-icon">⬇️</div>Downloads</div>
+      <div class="nav-item" onclick="go('downloads')"><div class="nav-icon">⬇️</div>Downloads</div>
       <div class="nav-item" onclick="go('profile')"><div class="nav-icon">○</div>Profile</div>
     </div>
   </div>
@@ -228,7 +237,7 @@ body {
     <div class="menu-item" onclick="alert('Edit Profile')">Edit Profile <span>›</span></div>
     <div class="menu-item">My Watchlist <span>›</span></div>
     <div class="menu-item">Recently Watched <span>›</span></div>
-    <div class="menu-item">Downloads <span>›</span></div>
+    <div class="menu-item" onclick="go('downloads')">Downloads <span>›</span></div>
     <div class="menu-item">Settings <span>›</span></div>
     <div class="menu-item">Payment & Subscription <span>›</span></div>
     <div class="menu-item">Help & Support <span>›</span></div>
@@ -236,8 +245,38 @@ body {
     <div class="bottom-nav">
       <div class="nav-item" onclick="go('home')"><div class="nav-icon">○</div>Home</div>
       <div class="nav-item" onclick="go('explore')"><div class="nav-icon">⌕</div>Explore</div>
-      <div class="nav-item"><div class="nav-icon">⬇️</div>Downloads</div>
+      <div class="nav-item" onclick="go('downloads')"><div class="nav-icon">⬇️</div>Downloads</div>
       <div class="nav-item active" onclick="go('profile')"><div class="nav-icon">○</div>Profile</div>
+    </div>
+  </div>
+  <!-- Downloads -->
+  <div class="screen" id="downloads">
+    <div class="header"><button class="back" onclick="go('home')">‹</button><div class="logo">Downloads</div><div></div></div>
+    <div style="padding:0 20px 90px;">
+      <div class="dl-storage">2.4 GB used of 64 GB · Download quality: Standard</div>
+      <div class="section-title">Ready to watch</div>
+      <div class="dl-item" onclick="go('video')">
+        <div class="dl-thumb">▸</div>
+        <div class="dl-meta"><div class="dl-title">Video Title</div><div class="dl-sub">Thriller · 2h 05m · 1.2 GB</div></div>
+        <div style="color:var(--muted);">›</div>
+      </div>
+      <div class="dl-item" onclick="go('video')">
+        <div class="dl-thumb">▸</div>
+        <div class="dl-meta"><div class="dl-title">Series Title · S1 E3</div><div class="dl-sub">Drama · 48m · 420 MB</div></div>
+        <div style="color:var(--muted);">›</div>
+      </div>
+      <div class="section-title" style="margin-top:24px;">Downloading</div>
+      <div class="dl-item">
+        <div class="dl-thumb">⬇</div>
+        <div class="dl-meta"><div class="dl-title">Action Title</div><div class="dl-sub">62% · 1 of 1 · Wi-Fi only</div><div class="dl-bar"><span style="width:62%"></span></div></div>
+      </div>
+      <div style="margin-top:24px; text-align:center; color:var(--muted); font-size:13px; line-height:1.5;">Downloads are available offline for 30 days. Titles you have watched can be removed to free up space.</div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item" onclick="go('home')"><div class="nav-icon">○</div>Home</div>
+      <div class="nav-item" onclick="go('explore')"><div class="nav-icon">⌕</div>Explore</div>
+      <div class="nav-item active" onclick="go('downloads')"><div class="nav-icon">⬇️</div>Downloads</div>
+      <div class="nav-item" onclick="go('profile')"><div class="nav-icon">○</div>Profile</div>
     </div>
   </div>
 </div>
